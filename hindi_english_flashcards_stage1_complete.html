@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ヒンディー脳英単語" />
+  <title>ヒンディー語脳・英単語トレーニング（Stage 1 完全版 377語）</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #4338ca;
+      --primary-hover: #3730a3;
+      --primary-light: #eef2ff;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --amber: #f59e0b;
+      --amber-bg: #fef3c7;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.05);
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans Devanagari", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 16px;
+    }
+    /* Embedded Warning Banner */
+    .embed-warning {
+      display: none;
+      background: var(--amber-bg);
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+    .embed-warning strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+    /* Header */
+    .header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      margin-bottom: 12px;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .app-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #4f46e5, #3730a3);
+      color: #fff;
+      font-size: 22px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(67, 56, 202, 0.25);
+    }
+    .title-group h1 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+    .title-group p {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .stats-badges {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .stat-pill {
+      padding: 6px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.2;
+    }
+    .stat-pill.active-pill {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .stat-pill.grad-pill {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 4px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(67, 56, 202, 0.25);
+    }
+    /* Controls Bar */
+    .controls-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .deck-select {
+      flex: 1;
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+    }
+    .shuffle-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .shuffle-btn:active {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    /* Flashcard */
+    .card-wrapper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .timer-track {
+      width: 100%;
+      height: 6px;
+      background: #fef3c7;
+      overflow: hidden;
+    }
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #f59e0b, #ef4444);
+      transform-origin: left center;
+    }
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px 6px;
+    }
+    .badges-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .no-badge {
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .pos-badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .streak-box {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .streak-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 5px;
+      border: 2px solid #cbd5e1;
+      display: inline-block;
+      transition: all 0.2s;
+    }
+    .streak-dot.filled {
+      background: var(--success);
+      border-color: var(--success);
+    }
+    .card-body {
+      padding: 28px 20px 30px;
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .prompt-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+    .hindi-main {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.45;
+      margin: 0 0 18px;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .tap-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .kbd {
+      display: inline-block;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+    }
+    /* Back Side */
+    .card-back {
+      width: 100%;
+      text-align: left;
+    }
+    .back-hindi-ref {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .en-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .en-word {
+      font-size: 34px;
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .speak-btn {
+      border: 1px solid #c7d2fe;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .speak-btn:active {
+      transform: scale(0.96);
+    }
+    .pron-text {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 8px;
+    }
+    .ja-text {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      background: #f1f5f9;
+      padding: 6px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .links-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #1e293b;
+    }
+    .link-item {
+      margin-bottom: 6px;
+      padding-left: 10px;
+      border-left: 3px solid #818cf8;
+    }
+    .link-item:last-child {
+      margin-bottom: 0;
+    }
+    /* Action Buttons */
+    .action-area {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .action-area.two-cols {
+      grid-template-columns: 1fr 1fr;
+    }
+    .btn {
+      border: none;
+      border-radius: 16px;
+      padding: 15px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(67, 56, 202, 0.25);
+    }
+    .btn-fail {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+    .btn-pass {
+      background: var(--success);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 11px 14px;
+      font-size: 13.5px;
+      border-radius: 12px;
+    }
+    .sub-progress {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      font-weight: 600;
+    }
+    /* Panels for other tabs */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .panel h2 {
+      margin: 0 0 8px;
+      font-size: 15.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .panel p.desc {
+      margin: 0 0 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .search-input, .text-input, .json-textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--surface-soft);
+      outline: none;
+    }
+    .search-input:focus, .text-input:focus, .json-textarea:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+    .json-textarea {
+      min-height: 110px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+    .filter-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 10px 0 12px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .word-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 62vh;
+      overflow-y: auto;
+    }
+    .word-row {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 12px;
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .word-row-main {
+      min-width: 0;
+      flex: 1;
+    }
+    .word-row-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+    .word-row-en {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--primary);
+    }
+    .word-row-hi {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .word-row-ja {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .form-field {
+      margin-bottom: 8px;
+    }
+    .form-field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #1e293b;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 9999;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .hidden {
+      display: none !important;
+    }
+    @media (max-width: 420px) {
+      .hindi-main { font-size: 24px; }
+      .en-word { font-size: 29px; }
+      .title-group h1 { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <div class="container">
+    <div id="embedWarning" class="embed-warning">
+      <strong>⚠️ 埋め込み画面での利用に関する注意</strong>
+      現在このページは他のサイト（フレーム内）に埋め込まれて表示されています。スマホのブラウザ制限により、画面を閉じると連続正解記録が消える場合があります。HTMLファイルをブラウザで直接開くか「ホーム画面に追加」して使うと記録がしっかり保存されます。
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="app-icon">अ</div>
+        <div class="title-group">
+          <h1>ヒンディー語脳・英単語トレーニング</h1>
+          <p>System Eitango Basic — 1秒反射・3回連続ルール</p>
+        </div>
+      </div>
+      <div class="stats-badges">
+        <div class="stat-pill active-pill">現役:<br><span id="activeCount">377</span>枚</div>
+        <div class="stat-pill grad-pill">卒業:<br><span id="gradCount">0</span>枚</div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="study" onclick="switchTab('study')">学習する</button>
+      <button class="tab-btn" data-tab="list" onclick="switchTab('list')">デッキ一覧</button>
+      <button class="tab-btn" data-tab="graduated" onclick="switchTab('graduated')">卒業BOX</button>
+      <button class="tab-btn" data-tab="manage" onclick="switchTab('manage')">追加・管理</button>
+    </nav>
+
+    <!-- TAB 1: STUDY -->
+    <section id="tab-study">
+      <div class="controls-bar">
+        <select id="deckFilter" class="deck-select" onchange="onDeckChange()">
+          <option value="all">Stage 1 すべて（No.1-350 + ジャンル別①）</option>
+          <option value="1-80">No. 1-80 動詞編</option>
+          <option value="81-145">No. 81-145 名詞編①</option>
+          <option value="146-232">No. 146-232 名詞編②</option>
+          <option value="233-305">No. 233-305 形容詞編</option>
+          <option value="306-350">No. 306-350 副詞・その他</option>
+          <option value="genre1">ジャンル別① 職業・人間関係 (p.108)</option>
+          <option value="streak2">🔥 あと1回で卒業（連続2回）</option>
+        </select>
+        <button class="shuffle-btn" onclick="shuffleQueue()">🔀 シャッフル</button>
+      </div>
+
+      <div id="studyCardContainer">
+        <div class="card-wrapper">
+          <div class="timer-track">
+            <div id="timerFill" class="timer-fill"></div>
+          </div>
+          <div class="card-top-meta">
+            <div class="badges-left">
+              <span id="cardNoBadge" class="no-badge">No. 1</span>
+              <span id="cardPosBadge" class="pos-badge">動詞</span>
+            </div>
+            <div class="streak-box">
+              <span>連続</span>
+              <span id="dot1" class="streak-dot"></span>
+              <span id="dot2" class="streak-dot"></span>
+              <span id="dot3" class="streak-dot"></span>
+            </div>
+          </div>
+
+          <div id="cardBody" class="card-body" onclick="flipCard()">
+            <!-- Front -->
+            <div id="cardFront">
+              <div class="prompt-label">HINDI CONCEPT → 1秒で英語へ</div>
+              <div id="frontHindi" class="hindi-main"></div>
+              <div class="tap-hint">タップまたは <span class="kbd">Space</span> で答えを確認</div>
+            </div>
+
+            <!-- Back -->
+            <div id="cardBack" class="card-back hidden">
+              <div id="backHindiRef" class="back-hindi-ref"></div>
+              <div class="en-row">
+                <h2 id="backEn" class="en-word"></h2>
+                <button type="button" class="speak-btn" onclick="event.stopPropagation(); speakCurrentWord();">🔊 発音</button>
+              </div>
+              <div id="backPron" class="pron-text"></div>
+              <div id="backJa" class="ja-text"></div>
+              <div id="backLinks" class="links-box"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div id="frontActions" class="action-area">
+          <button class="btn btn-primary" onclick="flipCard()">答えを見る (Space)</button>
+        </div>
+        <div id="backActions" class="action-area two-cols hidden">
+          <button class="btn btn-fail" onclick="markResult(false)">❌ 出なかった (0に戻す)</button>
+          <button class="btn btn-pass" onclick="markResult(true)">✅ 1秒で出た！ (+1)</button>
+        </div>
+
+        <div id="queueStatus" class="sub-progress"></div>
+      </div>
+
+      <div id="emptyDeckView" class="panel hidden" style="text-align:center; padding: 34px 18px;">
+        <div style="font-size: 40px; margin-bottom: 8px;">🎉</div>
+        <h2 style="justify-content:center; font-size:18px;">この範囲はすべて卒業BOXに入りました！</h2>
+        <p class="desc">素晴らしいペースです！別の範囲を選ぶか、「卒業BOX」から復習に戻すことができます。</p>
+        <button class="btn btn-primary" style="width:100%;" onclick="document.getElementById('deckFilter').value='all'; onDeckChange();">すべての現役カードを表示</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: DECK LIST -->
+    <section id="tab-list" class="hidden">
+      <div class="panel">
+        <h2>📚 デッキ一覧（全<span id="listTotalCount">377</span>語）</h2>
+        <input type="text" id="listSearch" class="search-input" placeholder="番号・ヒンディー語・英語・日本語で検索..." oninput="renderDeckList()" />
+        <div class="filter-chips">
+          <button class="chip active" data-lfilter="all" onclick="setListFilter('all', this)">すべて</button>
+          <button class="chip" data-lfilter="active" onclick="setListFilter('active', this)">現役のみ</button>
+          <button class="chip" data-lfilter="streak2" onclick="setListFilter('streak2', this)">連続2回</button>
+          <button class="chip" data-lfilter="graduated" onclick="setListFilter('graduated', this)">卒業済み</button>
+        </div>
+        <div id="deckListContainer" class="word-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: GRADUATION BOX -->
+    <section id="tab-graduated" class="hidden">
+      <div class="panel">
+        <h2>
+          <span>🎓 卒業BOX（<span id="gradBoxCount">0</span>枚）</span>
+          <button class="mini-btn" onclick="restoreAllGraduated()">すべて現役に戻す</button>
+        </h2>
+        <p class="desc">1秒反射に3回連続で成功した単語がここに入ります。忘れかけた頃に「現役に戻す」で再テストできます。</p>
+        <div id="gradListContainer" class="word-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ADD & MANAGE -->
+    <section id="tab-manage" class="hidden">
+      <div class="panel">
+        <h2>
+          <span>📥 JSONデータ一括追加（Stage 2追加用）</span>
+          <button class="mini-btn" onclick="copySampleJson()">形式サンプルをコピー</button>
+        </h2>
+        <p class="desc">チャットで出力した新しい単語のJSON配列を貼り付けて「一括追加する」を押すと、現在の学習記録を保ったままデッキに追加されます。</p>
+        <textarea id="jsonImportInput" class="json-textarea" placeholder='[{"no":351,"pos":"動詞","hi":"...","en":"...","pron":"[ ... ]","links":["..."],"ja":"(...)"}]'></textarea>
+        <button class="btn btn-primary" style="width:100%;" onclick="importJsonCards()">一括追加する</button>
+      </div>
+
+      <div class="panel">
+        <h2>✏️ 1枚ずつ手動で追加</h2>
+        <div class="form-grid">
+          <div class="form-field">
+            <label>No.</label>
+            <input type="number" id="manNo" class="text-input" placeholder="351" />
+          </div>
+          <div class="form-field">
+            <label>品詞</label>
+            <select id="manPos" class="text-input">
+              <option value="動詞">動詞</option>
+              <option value="名詞">名詞</option>
+              <option value="形容詞">形容詞</option>
+              <option value="副詞">副詞</option>
+              <option value="前置詞・接続詞">前置詞・接続詞</option>
+              <option value="その他">その他</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>表面：ヒンディー語概念（性・複数も記載）</label>
+          <input type="text" id="manHi" class="text-input" placeholder="उदाहरण (m) / मिसाल (f)" />
+        </div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label>裏面：英単語</label>
+            <input type="text" id="manEn" class="text-input" placeholder="example" />
+          </div>
+          <div class="form-field">
+            <label>発音表記</label>
+            <input type="text" id="manPron" class="text-input" placeholder="[ एग्ज़ाम्पल ]" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label>結合メモ（改行で複数指定可）</label>
+          <textarea id="manLinks" class="json-textarea" style="min-height:64px;" placeholder="[ for example ] ＝ उदाहरण के लिए"></textarea>
+        </div>
+        <div class="form-field">
+          <label>日本語訳（確認用）</label>
+          <input type="text" id="manJa" class="text-input" placeholder="(例、実例)" />
+        </div>
+        <button class="btn btn-secondary" style="width:100%; font-weight:800;" onclick="addManualCard()">この1枚を追加する</button>
+      </div>
+
+      <div class="panel">
+        <h2>💾 バックアップ・復元・初期化</h2>
+        <p class="desc">ブラウザのキャッシュ消去に備えて、定期的にバックアップJSONを保存しておくのがおすすめです。現在 <strong>全377語</strong> が初期データとして内蔵されています。</p>
+        <div class="btn-stack">
+          <button class="btn btn-secondary" onclick="exportBackupJson()">📤 現在の学習データをJSONで書き出す</button>
+          <label class="btn btn-secondary" style="cursor:pointer;">
+            📂 バックアップJSONファイルから復元する
+            <input type="file" accept=".json,application/json" style="display:none;" onchange="restoreFromFile(event)" />
+          </label>
+          <button class="btn btn-fail" style="padding:12px; font-size:13.5px;" onclick="resetProgressOnly()">🔄 連続記録と卒業BOXのみリセット（377語は保持）</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const INITIAL_CARDS = [{"no": 1, "pos": "動詞・名詞", "hi": "मदद (f) / सहायता (f)", "en": "help", "pron": "[ हेल्प ]", "links": ["[ की help करना ] ＝ 助ける・手伝う", "[ help A (to) do ] / [ help A with B ]"], "ja": "(〜を手伝う、助ける)", "streak": 0, "graduated": false}, {"no": 2, "pos": "動詞・名詞", "hi": "कोशिश (f) / प्रयास (m) / प्रयत्न (m)", "en": "try", "pron": "[ ट्राइ ]", "links": ["[ try करना ] ＝ 試みる・試す", "[ try to do ] (試みる) / [ try doing ] (試しにする) / [ try A on ]"], "ja": "(〜しようとする、〜を試す)", "streak": 0, "graduated": false}, {"no": 3, "pos": "動詞・名詞", "hi": "पकड़ (f) / थामना / आयोजन (m)", "en": "hold", "pron": "[ होल्ड ]", "links": ["[ hold करना ] (held-held)", "[ hold on ] / [ hold on to A ] / [ hold true for A ]"], "ja": "(手で持つ、保持する、開催する)", "streak": 0, "graduated": false}, {"no": 4, "pos": "動詞", "hi": "बढ़ना / वृद्धि (f) / विकास (m) / उगाना", "en": "grow", "pron": "[ ग्रो ]", "links": ["自 [ grow होना ] / 他 [ grow करना ] (grew-grown)", "[ grow up ] ＝ 成長する・大人になる"], "ja": "(育つ、栽培する、次第に〜になる)", "streak": 0, "graduated": false}, {"no": 5, "pos": "動詞", "hi": "इजाज़त (f) देना / अनुमति (f) देना / ~ने देना", "en": "let", "pron": "[ लेट ]", "links": ["[ let A 原形 ] ＝ A को do करने देना (Aに〜させてやる)", "[ let A know B ] / [ let alone A ] / [ let go of A ]"], "ja": "(Aに〜させてやる、〜するままにしておく)", "streak": 0, "graduated": false}, {"no": 6, "pos": "動詞", "hi": "लगना / प्रतीत होना / मालूम होना", "en": "seem", "pron": "[ सीम ]", "links": ["[ seem होना ] (進行形不可)", "[ seem (to be) A ] / [ It seems that ~ ]"], "ja": "(〜のように思える、〜に見える)", "streak": 0, "graduated": false}, {"no": 7, "pos": "動詞", "hi": "मज़ा (m) / आनंद (m)", "en": "enjoy", "pron": "[ एन्जॉय ]", "links": ["[ enjoy करना ] ＝ का मज़ा लेना", "[ enjoy -ing ] (to不定詞不可) / [ enjoy oneself ]"], "ja": "(〜を楽しむ、享受する)", "streak": 0, "graduated": false}, {"no": 8, "pos": "動詞", "hi": "निर्माण (m) / सृष्टि (f) / रचना (f) / पैदा करना", "en": "create", "pron": "[ क्रीएट ]", "links": ["[ create करना ] ＝ निर्माण करना", "संज्ञा/विशेषण: creation (f), creative"], "ja": "(〜を生み出す、創造する)", "streak": 0, "graduated": false}, {"no": 9, "pos": "動詞", "hi": "चुनना / चयन (m) / चुनाव (m) / पसंद (f)", "en": "choose", "pron": "[ चूज़ ]", "links": ["[ choose करना ] (chose-chosen)", "[ choose to do ] / [ choose from A ] (A में से)"], "ja": "(〜を選ぶ、選択する)", "streak": 0, "graduated": false}, {"no": 10, "pos": "動詞", "hi": "ख़र्च (m) / बिताना / व्यय (m)", "en": "spend", "pron": "[ स्पेन्ड ]", "links": ["[ spend करना ] (spent-spent)", "[ spend A (in) -ing ] / [ spend A on B ] (B पर)"], "ja": "(〈時間・お金〉を費やす、使う)", "streak": 0, "graduated": false}, {"no": 11, "pos": "動詞", "hi": "नज़र (f) आना / प्रकट होना / प्रतीत होना", "en": "appear", "pron": "[ अपियर ]", "links": ["現れる [ appear होना ] (↔ disappear)", "見える [ appear to be A ]"], "ja": "(〜のように見える、現れる)", "streak": 0, "graduated": false}, {"no": 12, "pos": "動詞", "hi": "लेटना / पड़ा होना / स्थित होना", "en": "lie", "pron": "[ लाइ ]", "links": ["[ lie होना ] (lie - lay - lain - lying)", "[ lie in bed ] / [ lie in A ] (A में स्थित होना)"], "ja": "(横になる、ある・位置する)", "streak": 0, "graduated": false}, {"no": 13, "pos": "名詞・動詞", "hi": "झूठ (m) / मिथ्या (f/m) / असत्य (m)", "en": "lie", "pron": "[ लाइ ]", "links": ["(lie - lied - lied) / [ lie to A ] ＝ A से झूठ बोलना", "[ tell a lie ] ＝ झूठ बोलना"], "ja": "(嘘をつく、嘘)", "streak": 0, "graduated": false}, {"no": 14, "pos": "動詞", "hi": "पहुँचना / आगमन (m)", "en": "arrive", "pron": "[ अराइव ]", "links": ["[ arrive होना ]", "狭い場所 [ arrive at A ] / 広い場所 [ arrive in A ]"], "ja": "(着く、到着する)", "streak": 0, "graduated": false}, {"no": 15, "pos": "動詞", "hi": "खोज (f) / आविष्कार (m) / पता (m) लगना", "en": "discover", "pron": "[ डिस्कवर ]", "links": ["[ discover करना ] ＝ की खोज करना", "[ discover that ~ ] / संज्ञा: discovery (f)"], "ja": "(〜を発見する、〜ということを知る)", "streak": 0, "graduated": false}, {"no": 16, "pos": "動詞・名詞", "hi": "कार्य (m) / अमल (m) / अभिनय (m) / काम (m) करना", "en": "act", "pron": "[ ऐक्ट ]", "links": ["[ act करना ] ＝ कार्य करना", "[ act as A ] ＝ A के रूप में कार्य करना / संज्ञा: action (m)"], "ja": "(行動する、Aの役を果たす、演じる)", "streak": 0, "graduated": false}, {"no": 17, "pos": "動詞・名詞", "hi": "उठना / उदय (m) / वृद्धि (f) / बढ़ोतरी (f)", "en": "rise", "pron": "[ राइज़ ]", "links": ["[ rise होना ] (rise-rose-risen)", "[ give rise to A ] (A को जन्म देना) / sunrise"], "ja": "(上がる、高まる、生じる)", "streak": 0, "graduated": false}, {"no": 18, "pos": "動詞", "hi": "भूलना / विस्मरण (m)", "en": "forget", "pron": "[ फ़रगेट ]", "links": ["[ forget करना ] (forgot-forgotten)", "[ forget to do ] (未来) / [ forget doing ] (過去)"], "ja": "(〜を忘れる)", "streak": 0, "graduated": false}, {"no": 19, "pos": "動詞", "hi": "टाँगना / लटकाना / लटकना", "en": "hang", "pron": "[ हैंग ]", "links": ["[ hang करना ] (hung-hung)", "[ hang up ] / [ hang out ] / [ hang on to A ]"], "ja": "(〜をかける、ぶら下げる、ぶら下がる)", "streak": 0, "graduated": false}, {"no": 20, "pos": "動詞・名詞", "hi": "इच्छा (f) / कामना (f) / ख्वाहिश (f) / तमन्ना (f)", "en": "wish", "pron": "[ विश ]", "links": ["[ wish करना ] / wish S 仮定法 / [ wish to do ]", "[ wish for A ] (A की कामना करना)"], "ja": "(〜であればいいのにと思う、願い)", "streak": 0, "graduated": false}, {"no": 21, "pos": "動詞", "hi": "जन्म (m) लेना / पैदा होना", "en": "born", "pron": "[ बॉर्न ]", "links": ["[ be born ] ＝ पैदा होना", "[ be born with A ] ＝ A के साथ पैदा होना / संज्ञा: birth (m)"], "ja": "(生まれる)", "streak": 0, "graduated": false}, {"no": 22, "pos": "動詞", "hi": "जीत (f) / विजय (f) / जीतना", "en": "win", "pron": "[ विन ]", "links": ["[ win करना ] (win-won-won)", "競技・賞をとる (人に勝つは beat)"], "ja": "(〈競技など〉に勝つ、〈賞〉を勝ち取る)", "streak": 0, "graduated": false}, {"no": 23, "pos": "動詞・名詞", "hi": "लड़ाई (f) / युद्ध (m) / संघर्ष (m) / लड़ना", "en": "fight", "pron": "[ फ़ाइट ]", "links": ["[ fight करना ] (fought-fought)", "[ fight (against) A ] / [ fight for A ]"], "ja": "(戦う、戦い)", "streak": 0, "graduated": false}, {"no": 24, "pos": "動詞", "hi": "उठाना / चुनना / चयन (m) करना", "en": "pick", "pron": "[ पिक ]", "links": ["[ pick करना ] / [ pick A up ] (拾う・迎えに行く)", "[ pick A out ] (選び出す)"], "ja": "(〜を拾い上げる、迎えに行く、選ぶ)", "streak": 0, "graduated": false}, {"no": 25, "pos": "動詞・名詞", "hi": "पहनना / पहनाना / पोशाक (f) / वस्त्र (m) / लिबास (m)", "en": "dress", "pron": "[ ड्रेस ]", "links": ["[ dress करना ]", "[ be dressed in A ] ＝ A पहने हुए होना (= wear A)"], "ja": "(服を着る、〜に服を着せる)", "streak": 0, "graduated": false}, {"no": 26, "pos": "動詞", "hi": "संवाद (m) / संचार (m) / बातचीत (f) / संपर्क (m) करना", "en": "communicate", "pron": "[ कम्यूनिकेट ]", "links": ["[ communicate करना ]", "[ communicate with A ] / [ communicate A to B ]"], "ja": "(考えを伝える、〜を伝える)", "streak": 0, "graduated": false}, {"no": 27, "pos": "動詞・名詞", "hi": "गिरना / गिराना / गिरावट (f) / कमी (f) / बूँद (f)", "en": "drop", "pron": "[ ड्रॉप ]", "links": ["自 [ drop होना ] / 他 [ drop करना ]", "[ drop in ] / [ drop by ] / [ drop out ]"], "ja": "(落ちる、減少する、〜を落とす)", "streak": 0, "graduated": false}, {"no": 28, "pos": "動詞", "hi": "फेंकना / उछालना / प्रक्षेपण (m)", "en": "throw", "pron": "[ थ्रो ]", "links": ["[ throw करना ] (threw-thrown)", "[ throw A at B ] (B पर) / [ throw A away ]"], "ja": "(〜を投げる、投げ込む)", "streak": 0, "graduated": false}, {"no": 29, "pos": "動詞・名詞", "hi": "वादा (m) / वचन (m) / प्रतिज्ञा (f)", "en": "promise", "pron": "[ प्रॉमिस ]", "links": ["[ promise करना ] / [ promise to do ]", "[ make / keep / break a promise ]"], "ja": "(（〜を）約束する、約束)", "streak": 0, "graduated": false}, {"no": 30, "pos": "動詞・形容詞", "hi": "अलग करना / पृथक करना / विभाजन (m) / अलगाव (m)", "en": "separate", "pron": "[ सेपरेट / सेपरट ]", "links": ["[ separate करना ] / [ separate A from B ] (B से अलग करना)", "[ be separated ]"], "ja": "(〜を分ける、分離する、別れた)", "streak": 0, "graduated": false}, {"no": 31, "pos": "動詞", "hi": "खींचना / खिंचाव (m) / आकर्षण (m)", "en": "pull", "pron": "[ पुल ]", "links": ["[ pull करना ] ＝ खींचना", "[ pull up ] (車を止める) / [ pull A down ] (取り壊す)"], "ja": "(〜を引く、〜を引き抜く、〜を引きつける)", "streak": 0, "graduated": false}, {"no": 32, "pos": "動詞・名詞", "hi": "धक्का (m) देना / दबाना / दबाव (m)", "en": "push", "pron": "[ पुश ]", "links": ["[ push करना ] ＝ धक्का देना", "[ push the door open ] / ↔ pull"], "ja": "(〜を押す、〜を押して動かす)", "streak": 0, "graduated": false}, {"no": 33, "pos": "動詞・名詞", "hi": "शिकार (m) / आखेट (m) / तलाश (f) / खोज (f)", "en": "hunt", "pron": "[ हंट ]", "links": ["[ hunt करना ] ＝ शिकार करना / [ hunt for A ] ＝ A की तलाश करना", "[ job hunting ] ＝ 就職活動"], "ja": "(（〜を）狩る、探し求める)", "streak": 0, "graduated": false}, {"no": 34, "pos": "動詞", "hi": "छिपाना / छिपना / गुप्त रखना", "en": "hide", "pron": "[ हाइड ]", "links": ["他 [ hide करना ] / 自 [ hide होना ] (hid-hidden)", "[ hide A from B ] (B से)"], "ja": "(〜を隠す、隠れる)", "streak": 0, "graduated": false}, {"no": 35, "pos": "動詞", "hi": "रखना / बिछाना / स्थापना (f) करना / अंडा (m) देना", "en": "lay", "pron": "[ ले ]", "links": ["[ lay करना ] (lay-laid-laid)", "[ lay an egg ] / [ lay A off ] / [ lay A out ] / layout"], "ja": "(〜を置く、敷く、〈卵〉を産む、基礎を築く)", "streak": 0, "graduated": false}, {"no": 36, "pos": "動詞", "hi": "शामिल होना / भाग (m) लेना / जुड़ना / जोड़ना", "en": "join", "pron": "[ जॉइन ]", "links": ["[ join करना ] (join the club 前置詞なし)", "[ join in (A) ] / संज्ञा: joint"], "ja": "(〜に参加する、加わる、〜をつなぐ)", "streak": 0, "graduated": false}, {"no": 37, "pos": "動詞", "hi": "चढ़ना / चढ़ाई (f) / आरोहण (m)", "en": "climb", "pron": "[ क्लाइम ]", "links": ["[ climb करना ] ＝ पर चढ़ना (エレベーター等は go up)", "[ mountain climbing ]"], "ja": "(〈山・木など〉に登る、登る)", "streak": 0, "graduated": false}, {"no": 38, "pos": "動詞", "hi": "आराम (m) करना / विश्राम (m) करना / तनावमुक्त होना", "en": "relax", "pron": "[ रिलैक्स ]", "links": ["自 [ relax होना ] / 他 [ relax करना ]", "関連: relaxing / relaxed / relaxation"], "ja": "(リラックスする、〜をくつろがせる)", "streak": 0, "graduated": false}, {"no": 39, "pos": "動詞", "hi": "निमंत्रण (m) देना / आमंत्रित करना / न्योता (m) देना", "en": "invite", "pron": "[ इन्वाइट ]", "links": ["[ invite करना ] / [ invite A to [for] B ]", "[ invite A to do ] / संज्ञा: invitation"], "ja": "(〜を招待する、誘う)", "streak": 0, "graduated": false}, {"no": 40, "pos": "動詞・名詞", "hi": "बजना / बजाना / घंटी (f) / अंगूठी (f)", "en": "ring", "pron": "[ रिंग ]", "links": ["自 [ ring होना ] / 他 [ ring करना ] (ring-rang-rung)", "[ ring a bell ] ＝ ピンとくる・聞き覚えがある"], "ja": "(〈鐘・電話など〉が鳴る、電話をかける)", "streak": 0, "graduated": false}, {"no": 41, "pos": "動詞", "hi": "इकट्ठा करना / संग्रह (m) करना / संकलन (m) करना", "en": "collect", "pron": "[ कलेक्ट ]", "links": ["[ collect करना ] ＝ इकट्ठा करना", "संज्ञा: collection / collector"], "ja": "(〈情報・お金など〉を集める、収集する)", "streak": 0, "graduated": false}, {"no": 42, "pos": "動詞", "hi": "एकत्र करना / एकत्र होना / जमा करना / बटोरना", "en": "gather", "pron": "[ गैदर ]", "links": ["他 [ gather करना ] / 自 [ gather होना ]", "[ hunter-gatherer ] ＝ 狩猟採集民"], "ja": "(〈情報・食料など〉を集める、集まる)", "streak": 0, "graduated": false}, {"no": 43, "pos": "動詞", "hi": "जागना / जगाना / जागरण (m)", "en": "wake", "pron": "[ वेक ]", "links": ["自 [ wake (up) होना ] / 他 [ wake करना ] (wake-woke-woken)", "[ wake-up call ]"], "ja": "(目を覚ます、目が覚める、〜を起こす)", "streak": 0, "graduated": false}, {"no": 44, "pos": "動詞・名詞", "hi": "जोड़ना / संबंध (m) होना / कड़ी (f) / संपर्क (m)", "en": "link", "pron": "[ लिंक ]", "links": ["[ be linked to [with] A ] ＝ A से जुड़ा होना", "[ link करना ] ＝ つなぐ・関連づける"], "ja": "(Aと関係がある、〜をつなぐ、関連づける)", "streak": 0, "graduated": false}, {"no": 45, "pos": "動詞", "hi": "दोहराना / पुनरावृत्ति (f) / दोहराव (m)", "en": "repeat", "pron": "[ रिपीट ]", "links": ["[ repeat करना ] ＝ दोहराना", "क्रियाविशेषण: repeatedly"], "ja": "(〜を繰り返して言う、繰り返し行う)", "streak": 0, "graduated": false}, {"no": 46, "pos": "動詞・名詞", "hi": "मिलाना / मिलना / मिश्रण (m) / मिलावट (f)", "en": "mix", "pron": "[ मिक्स ]", "links": ["他 [ mix करना ] / 自 [ mix होना ]", "[ be mixed with A ] (A के साथ)"], "ja": "(〜を混ぜる、混じる、付き合う)", "streak": 0, "graduated": false}, {"no": 47, "pos": "動詞", "hi": "पुनर्चक्रण (m) / पुनः उपयोग (m)", "en": "recycle", "pron": "[ रीसाइकल ]", "links": ["[ recycle करना ] ＝ पुनर्चक्रण करना", "संज्ञा: recycling"], "ja": "(〜を再生利用する)", "streak": 0, "graduated": false}, {"no": 48, "pos": "動詞・名詞", "hi": "लुढ़कना / लुढ़काना / लपेटना / लपेट (f)", "en": "roll", "pron": "[ रोल ]", "links": ["自 [ roll होना ] / 他 [ roll करना ]", "[ A rolling stone gathers no moss. ]"], "ja": "(〜を巻く、〜を転がす、転げ落ちる)", "streak": 0, "graduated": false}, {"no": 49, "pos": "動詞・名詞", "hi": "अनुरोध (m) / निवेदन (m) / दरख्वास्त (f) / विनती (f)", "en": "request", "pron": "[ रिक्वेस्ट ]", "links": ["[ request करना ]", "[ request that S + (should) + 原形 ]"], "ja": "(〜を頼む、〜を要請する、要望)", "streak": 0, "graduated": false}, {"no": 50, "pos": "動詞・名詞", "hi": "उठाना / ऊपर उठाना", "en": "lift", "pron": "[ लिफ़्ट ]", "links": ["[ lift करना ] ＝ ऊपर उठाना", "[ give A a lift ] (車に乗せる ＝ give A a ride)"], "ja": "(〜を持ち上げる、引き上げる)", "streak": 0, "graduated": false}, {"no": 51, "pos": "動詞・名詞", "hi": "बहना / फूँक (f) मारना / झटका (m) / आघात (m)", "en": "blow", "pron": "[ ब्लो ]", "links": ["自 [ blow होना ] / 他 [ blow करना ] (blew-blown)", "[ blow up ] / [ blow A out ]"], "ja": "(〈風〉が吹く、〜を吹く、打撃)", "streak": 0, "graduated": false}, {"no": 52, "pos": "動詞・名詞", "hi": "नापसंद (f) / घृणा (f) / अरुचि (f)", "en": "dislike", "pron": "[ डिसलाइक ]", "links": ["[ dislike करना ] / [ dislike -ing ] (to不定詞不可)", "[ likes and dislikes ] ＝ 好き嫌い"], "ja": "(〜が嫌いだ、嫌悪)", "streak": 0, "graduated": false}, {"no": 53, "pos": "動詞・名詞", "hi": "नौकायन (m) / समुद्री यात्रा (f) / पाल (m)", "en": "sail", "pron": "[ सेल ]", "links": ["[ sail करना ] ＝ नौकायन करना", "関連: sailing / sailboat / sailor"], "ja": "(航行する、航海する、帆)", "streak": 0, "graduated": false}, {"no": 54, "pos": "動詞・名詞", "hi": "सीमा (f) / हद (f) / प्रतिबंध (m) / सीमित करना", "en": "limit", "pron": "[ लिमिट ]", "links": ["[ limit करना ] / [ be limited to A ] ＝ A तक सीमित होना", "संज्ञा: limitation"], "ja": "(〜を制限する、限定する、制限)", "streak": 0, "graduated": false}, {"no": 55, "pos": "動詞・名詞", "hi": "टिप्पणी (f) / समीक्षा (f) / राय (f) / टिप्पणी करना", "en": "comment", "pron": "[ कॉमेंट ]", "links": ["[ comment करना ] / [ comment on A ] ＝ A पर टिप्पणी करना", "संज्ञा: commentator"], "ja": "(論評する、コメントする、論評)", "streak": 0, "graduated": false}, {"no": 56, "pos": "動詞", "hi": "परिचय (m) कराना / शुरुआत (f) करना / प्रचलित करना", "en": "introduce", "pron": "[ इन्ट्रड्यूस ]", "links": ["[ introduce करना ] / [ introduce A to B ] ＝ B से A का परिचय कराना", "संज्ञा: introduction"], "ja": "(〜を紹介する、〈技術など〉を導入する)", "streak": 0, "graduated": false}, {"no": 57, "pos": "動詞・名詞", "hi": "भौंकना / भौं-भौं (f)", "en": "bark", "pron": "[ बार्क ]", "links": ["自動詞 [ भौंकना ] (〈犬など〉がほえる)", "名詞 bark (ほえ声)"], "ja": "(ほえる、ほえ声)", "streak": 0, "graduated": false}, {"no": 58, "pos": "動詞", "hi": "खोदना / खुदाई (f)", "en": "dig", "pron": "[ डिग ]", "links": ["[ dig करना ] (dig-dug-dug)", "[ dig up A ] ＝ A को खोदकर निकालना"], "ja": "(（穴）を掘る、掘り出す)", "streak": 0, "graduated": false}, {"no": 59, "pos": "動詞・名詞", "hi": "लपेटना / पैक करना / आवरण (m)", "en": "wrap", "pron": "[ रैप ]", "links": ["[ wrap करना ] (wrapped-wrapped) ＝ लपेटना / पैक करना", "名詞 wrap (包み・ラップ)"], "ja": "(〜を包む、〜を巻く)", "streak": 0, "graduated": false}, {"no": 60, "pos": "動詞・名詞", "hi": "चमकना / चमकाना / चमक (f) / प्रकाश (m)", "en": "shine", "pron": "[ शाइन ]", "links": ["自 [ shine होना ] / 他 [ shine करना ] (shone-shone)", "関連: sunshine (日光)"], "ja": "(輝く、光る、〈明かり〉を向ける)", "streak": 0, "graduated": false}, {"no": 61, "pos": "動詞・形容詞", "hi": "बंद करना / बंद होना / बंद", "en": "shut", "pron": "[ शट ]", "links": ["他 [ shut करना ] / 自 [ shut होना ] (shut-shut-shut)", "[ shut up ] ＝ 黙る"], "ja": "(〜を閉じる、閉まる、閉まっている)", "streak": 0, "graduated": false}, {"no": 62, "pos": "動詞", "hi": "प्रवेश (m) करना / दाखिल होना / दर्ज करना", "en": "enter", "pron": "[ एन्टर ]", "links": ["[ enter करना ] (場所には into 不要)", "[ enter into A ] (Aを始める) / संज्ञा: entrance"], "ja": "(〈場所〉に入る、〜を記入する)", "streak": 0, "graduated": false}, {"no": 63, "pos": "動詞・名詞", "hi": "खटखटाना / दस्तक (f) देना / ठोकना", "en": "knock", "pron": "[ नॉक ]", "links": ["[ knock करना ] / [ knock on [at] A ] ＝ A को खटखटाना", "[ knock A down ] ＝ 打ち倒す・取り壊す"], "ja": "(ノックする、たたく、〜を強打する)", "streak": 0, "graduated": false}, {"no": 64, "pos": "動詞", "hi": "उधार (m) देना / क़र्ज़ (m) देना", "en": "lend", "pron": "[ लेन्ड ]", "links": ["[ lend करना ] (lent-lent) / [ lend A B ] ＝ [ lend B to A ]", "↔ borrow (借りる)"], "ja": "(〜を貸す)", "streak": 0, "graduated": false}, {"no": 65, "pos": "動詞・名詞", "hi": "निशान (m) लगाना / चिह्न (m) / अंक (m) / दर्शाना", "en": "mark", "pron": "[ मार्क ]", "links": ["[ mark करना ] ＝ निशान लगाना / दर्शाना / अंक देना", "形容詞: marked (著しい・印のある)"], "ja": "(〜に印を付ける、〜を示す、印、得点)", "streak": 0, "graduated": false}, {"no": 66, "pos": "動詞", "hi": "गुज़रना / पार करना / पास करना (परीक्षा)", "en": "pass", "pron": "[ पास ]", "links": ["[ pass through the gate ] ＝ [ गेट से गुज़रना ]", "[ pass away ] ＝ [ निधन होना / गुज़र जाना ] (die की विनम्र अभिव्यक्ति)"], "ja": "(①（〜を）通る、通過する ②〈試験〉に合格する ③〈時が〉過ぎる；〈時〉を過ごす ④〜を手渡す)", "streak": 0, "graduated": false}, {"no": 67, "pos": "動詞", "hi": "चिल्लाना / ज़ोर से पुकारना", "en": "shout", "pron": "[ शाउट ]", "links": ["[ shout at him ] ＝ [ उस पर (ग़ुस्से से) चिल्लाना ]", "[ shout to him ] ＝ [ उसे (सुनाई देने के लिए) ज़ोर से आवाज़ देना ]"], "ja": "(叫ぶ、大声で呼びかける；〜を叫ぶ)", "streak": 0, "graduated": false}, {"no": 68, "pos": "動詞", "hi": "कल्पना (f) करना / सोचना", "en": "imagine", "pron": "[ इमैजिन ]", "links": ["[ imagine (that) ~ ] ＝ [ कल्पना करना कि ~ ]", "संज्ञा/विशेषण: image (छवि f), imagination (कल्पना f), imaginary (काल्पनिक), imaginative (कल्पनाशील)"], "ja": "(〜と想像する（+that〜）、〜を想像する)", "streak": 0, "graduated": false}, {"no": 69, "pos": "動詞・名詞", "hi": "आशा (f) करना / उम्मीद (f)", "en": "hope", "pron": "[ होप ]", "links": ["[ hope to V ] ＝ [ V करने की आशा करना ] / [ hope for A ] ＝ [ A की आशा करना ]", "[ I hope so / not. ] ＝ [ मुझे ऐसी ही आशा है / नहीं है ] (※hope O to V は不可)"], "ja": "(（+（that）SV）SVを望む；（+to V）Vしたい；望み、可能性)", "streak": 0, "graduated": false}, {"no": 70, "pos": "動詞・名詞", "hi": "योजना (f) बनाना / योजना (f)", "en": "plan", "pron": "[ प्लैन ]", "links": ["[ plan to V ] ＝ [ V करने की योजना बनाना ]", "[ make a plan for A ] ＝ [ A के लिए योजना बनाना ]"], "ja": "(（〜を）計画する；計画)", "streak": 0, "graduated": false}, {"no": 71, "pos": "動詞・名詞", "hi": "पौधा (m) लगाना / पौधा (m) / संयंत्र (m)", "en": "plant", "pron": "[ प्लैन्ट ]", "links": ["[ plant trees ] ＝ [ पेड़ लगाना ]", "[ power plant ] ＝ [ बिजली घर (m) ] / [ chemical plant ] ＝ [ रासायनिक संयंत्र (m) ]"], "ja": "(〜を植える；①植物 ②施設、（製造）工場)", "streak": 0, "graduated": false}, {"no": 72, "pos": "動詞・名詞", "hi": "दर्ज करना / रिकॉर्ड (m) करना / अभिलेख (m)", "en": "record", "pron": "[ रिकॉर्ड ]", "links": ["[ before recorded history ] ＝ [ लिखित इतिहास (m) से पहले ]", "विशेषण: record-breaking (रिकॉर्ड तोड़ने वाला)"], "ja": "(〜を記録する；記録)", "streak": 0, "graduated": false}, {"no": 73, "pos": "動詞・名詞", "hi": "रिपोर्ट (f) करना / विवरण (m) देना / प्रतिवेदन (m)", "en": "report", "pron": "[ रिपोर्ट ]", "links": ["[ report that ~ ] ＝ [ रिपोर्ट करना / सूचना देना कि ~ ]"], "ja": "(〜を報告する；報告（書）、レポート)", "streak": 0, "graduated": false}, {"no": 74, "pos": "動詞・名詞", "hi": "सदमा (m) पहुँचाना / झटका (m)", "en": "shock", "pron": "[ शॉक ]", "links": ["[ be shocked ] ＝ [ सदमा लगना / स्तब्ध रह जाना ] / [ be in shock ] ＝ [ सदमे में होना ]", "विशेषण: shocking (चौंकाने वाला / स्तब्धकारी)"], "ja": "(〜にショック［衝撃］を与える；ショック、衝撃)", "streak": 0, "graduated": false}, {"no": 75, "pos": "動詞", "hi": "चुराना / चोरी (f) करना", "en": "steal", "pron": "[ स्टील ]", "links": ["[ steal money from a bank ] ＝ [ बैंक से पैसे चुराना ] (steal - stole - stolen)", "ध्यान दें: [ I had money stolen. ] / [ My money was stolen. ] (×I was stolen money)"], "ja": "(〜を盗む)", "streak": 0, "graduated": false}, {"no": 76, "pos": "動詞・名詞", "hi": "काटना (दाँत से) / कौर (m)", "en": "bite", "pron": "[ बाइट ]", "links": ["[ Barking dogs seldom bite. ] ＝ [ भौंकने वाले कुत्ते शायद ही कभी काटते हैं ] (bite - bit - bitten)"], "ja": "(（〜を）かむ；一かみ、一口の食物；かみ傷)", "streak": 0, "graduated": false}, {"no": 77, "pos": "動詞", "hi": "शुरू करना / शुरू होना / आरंभ (m) करना", "en": "begin", "pron": "[ बिगिन ]", "links": ["[ begin to V [Ving] ] ＝ [ V करना शुरू करना ] (begin - began - begun)"], "ja": "(はじまる；〜をはじめる)", "streak": 0, "graduated": false}, {"no": 78, "pos": "動詞", "hi": "असहमत होना / मतभेद (m) होना", "en": "disagree", "pron": "[ डिसअग्री ]", "links": ["[ disagree with A on B ] ＝ [ B के विषय पर A से असहमत होना ]", "विलोम: agree (सहमत होना)"], "ja": "(意見が異なる、不賛成である；一致しない)", "streak": 0, "graduated": false}, {"no": 79, "pos": "動詞", "hi": "उबालना / उबलना", "en": "boil", "pron": "[ बॉयल ]", "links": ["[ boiling water ] ＝ [ उबलता हुआ पानी (m) ]", "[ boiled egg ] ＝ [ उबला हुआ अंडा (m) ]"], "ja": "(〜をゆでる、わかす；わく)", "streak": 0, "graduated": false}, {"no": 80, "pos": "動詞", "hi": "तलना / भूनना", "en": "fry", "pron": "[ फ़्राई ]", "links": ["[ fried chicken ] ＝ [ तला हुआ चिकन (m) ]", "ध्यान दें: fly (उड़ना) と混同しない / 「フライドポテト」は French fries〈米〉, chips〈英〉"], "ja": "(〜を油であげる、いためる)", "streak": 0, "graduated": false}, {"no": 81, "pos": "名詞", "hi": "स्थान (m) / जगह (f) / स्थिति (f) / रखना", "en": "place", "pron": "[ प्लेस ]", "links": ["[ take the place of A ] ＝ A की जगह लेना", "[ in place of A ] ＝ [ in A's place ]", "動: place importance on safety (安全を重視する)"], "ja": "（場所、土地、立場、〜を置く）", "streak": 0, "graduated": false}, {"no": 82, "pos": "名詞", "hi": "नौकरी (f) / काम (m) / कार्य (m) / रोज़गार (m)", "en": "job", "pron": "[ जॉब ]", "links": ["可算名詞 (work は不可算)", "[ do a good job ] ＝ अच्छा काम करना (うまくやる)"], "ja": "(仕事、勤め口、作業)", "streak": 0, "graduated": false}, {"no": 83, "pos": "名詞", "hi": "तथ्य (m) / हक़ीक़त (f) / बात (f)", "en": "fact", "pron": "[ फ़ैक्ट ]", "links": ["[ in fact ] ＝ 実際 / それどころか / 実は", "[ as a matter of fact ] / [ The fact is (that) ~ ]"], "ja": "（事実、こと）", "streak": 0, "graduated": false}, {"no": 84, "pos": "名詞・形容詞・動詞", "hi": "प्रकाश (m) / रोशनी (f) / बत्ती (f) / हल्का", "en": "light", "pron": "[ लाइट ]", "links": ["形: 軽い (↔ heavy) / traffic light (信号)", "[ in (the) light of A ] ＝ A को ध्यान में रखते हुए"], "ja": "(光、明かり、信号、軽い、明かりをつける)", "streak": 0, "graduated": false}, {"no": 85, "pos": "名詞", "hi": "संस्कृति (f) / सभ्यता (f) / संस्कार (m)", "en": "culture", "pron": "[ कल्चर ]", "links": ["culture shock / cultural (文化の、文化的な)"], "ja": "（文化、社会、教養）", "streak": 0, "graduated": false}, {"no": 86, "pos": "名詞", "hi": "सदी (f) / शताब्दी (f)", "en": "century", "pron": "[ सेन्चुरी ]", "links": ["語源: cent (100) / 関連: millennium (सहस्राब्दी 1000年)"], "ja": "(世紀、100年)", "streak": 0, "graduated": false}, {"no": 87, "pos": "名詞・動詞", "hi": "उम्र (f) / आयु (f) / युग (m) / दौर (m)", "en": "age", "pron": "[ एज ]", "links": ["aging society (高齢化社会) / the Ice Age / the Middle Ages", "形: aged (〜歳の)"], "ja": "(年齢、時代、高齢化する)", "streak": 0, "graduated": false}, {"no": 88, "pos": "名詞", "hi": "जानकारी (f) / सूचना (f)", "en": "information", "pron": "[ इन्फ़र्मेशन ]", "links": ["重要: 不可算名詞 (informations や many は不可！ a lot of / much information)"], "ja": "（情報、詳細）", "streak": 0, "graduated": false}, {"no": 89, "pos": "名詞・形容詞", "hi": "जीवन (m) / आजीविका (f) / गुज़ारा (m) / जीवित", "en": "living", "pron": "[ लिविंग ]", "links": ["[ make a living ] ＝ आजीविका कमाना (生計を立てる)", "the standard of living (生活水準)"], "ja": "(生きること、生活、生計、生きている)", "streak": 0, "graduated": false}, {"no": 90, "pos": "名詞・動詞", "hi": "ज़मीन (f) / भूमि (f) / धरती (f) / उतरना", "en": "land", "pron": "[ लैन्ड ]", "links": ["動 [ land होना ] ＝ उतरना (着陸する ↔ take off)", "[ by land ] (陸路で cf. by sea)"], "ja": "(土地、陸、農地、国、着陸する)", "streak": 0, "graduated": false}, {"no": 91, "pos": "名詞", "hi": "इतिहास (m) / पृष्ठभूमि (f)", "en": "history", "pron": "[ हिस्टरी ]", "links": ["historical (歴史的な) vs historic (歴史上重要な)", "prehistoric (有史以前の) / historian (歴史家)"], "ja": "（歴史、経歴）", "streak": 0, "graduated": false}, {"no": 92, "pos": "名詞・形容詞・前置詞", "hi": "अतीत (m) / भूतकाल (m) / माज़ी (m) / बीता हुआ", "en": "past", "pron": "[ पैस्ट ]", "links": ["[ in the past ] (過去に) / for the past five years", "[ get past A ] (Aを通り抜ける)"], "ja": "(過去、過去の、〜を過ぎて)", "streak": 0, "graduated": false}, {"no": 93, "pos": "名詞・形容詞", "hi": "भविष्य (m) / मुस्तक़बिल (m)", "en": "future", "pron": "[ फ़्यूचर ]", "links": ["[ in the future ] ＝ भविष्य में (将来に・今後に) ↔ the present (現在)"], "ja": "(未来、将来)", "streak": 0, "graduated": false}, {"no": 94, "pos": "名詞", "hi": "स्वास्थ्य (m) / सेहत (f) / तंदुरुस्ती (f)", "en": "health", "pron": "[ हेल्थ ]", "links": ["be in good health / [ be good for the [one's] health ]", "health care / 形: healthy"], "ja": "(健康、健康状態)", "streak": 0, "graduated": false}, {"no": 95, "pos": "名詞", "hi": "अंतरिक्ष (m) / स्थान (m) / जगह (f)", "en": "space", "pron": "[ स्पेस ]", "links": ["①空間・空いた土地 ②宇宙", "派生: spacecraft (अंतरिक्ष यान 宇宙船 = spaceship)"], "ja": "(空間、場所、空いた土地、宇宙)", "streak": 0, "graduated": false}, {"no": 96, "pos": "名詞", "hi": "पक्ष (m) / तरफ़ (f) / किनारा (m) / पहलू (m)", "en": "side", "pron": "[ साइड ]", "links": ["side effect (दुष्प्रभाव 副作用) / side by side (横に並んで)", "sidewalk (歩道 = pavement)"], "ja": "(側、面、片側、脇腹)", "streak": 0, "graduated": false}, {"no": 97, "pos": "名詞", "hi": "क़ानून (m) / विधि (f) / नियम (m)", "en": "law", "pron": "[ लॉ ]", "links": ["against the law (法律違反だ) / the laws of science (科学の法則)", "名詞: lawyer (弁護士)"], "ja": "（法律、法則）", "streak": 0, "graduated": false}, {"no": 98, "pos": "名詞・動詞", "hi": "सपना (m) / स्वप्न (m) / ख़्वाब (m)", "en": "dream", "pron": "[ ड्रीम ]", "links": ["[ dream of A [-ing] ] (A का सपना देखना)", "[ have a dream ] (×see a dream)"], "ja": "(夢、願望、理想、夢見る)", "streak": 0, "graduated": false}, {"no": 99, "pos": "名詞", "hi": "समारोह (m) / रस्म (f) / संस्कार (m)", "en": "ceremony", "pron": "[ सेरेमनी ]", "links": ["graduation ceremony (卒業式) / tea ceremony (茶道)", "wedding ceremony (विवाह समारोह 結婚式)"], "ja": "(儀式、式、礼儀、作法)", "streak": 0, "graduated": false}, {"no": 100, "pos": "名詞", "hi": "पल (m) / क्षण (m) / समय (m)", "en": "moment", "pron": "[ मोमन्ट ]", "links": ["at any moment (今にも) / at the moment (今のところ)", "the moment + SV (〜する瞬間に ＝ as soon as) / for the moment"], "ja": "（瞬間、時、ちょっと）", "streak": 0, "graduated": false}, {"no": 101, "pos": "名詞", "hi": "क़ीमत (f) / मूल्य (m) / दाम (m)", "en": "price", "pron": "[ प्राइस ]", "links": ["高低は high / low price (×expensive / cheap)", "prices (物価)"], "ja": "(値段、価格、物価、代償)", "streak": 0, "graduated": false}, {"no": 102, "pos": "名詞", "hi": "जंगल (m) / वन (m)", "en": "forest", "pron": "[ फ़ॉरेस्ट ]", "links": ["rain forest (熱帯雨林) / forest fire (जंगल की आग 森林火災)"], "ja": "(森林)", "streak": 0, "graduated": false}, {"no": 103, "pos": "名詞", "hi": "मौसम (m) / जलवायु (f)", "en": "weather", "pron": "[ वेदर ]", "links": ["不可算名詞 (×a weather / 特定の天気は the weather)"], "ja": "(天気、一時的な天候)", "streak": 0, "graduated": false}, {"no": 104, "pos": "名詞", "hi": "बातचीत (f) / वार्तालाप (m) / संवाद (m)", "en": "conversation", "pron": "[ कॉन्वर्सेशन ]", "links": ["[ have a conversation with A ] ＝ A से बातचीत करना"], "ja": "(会話)", "streak": 0, "graduated": false}, {"no": 105, "pos": "名詞", "hi": "डर (m) / भय (m) / आशंका (f)", "en": "fear", "pron": "[ फ़ियर ]", "links": ["[ for fear of Ving ] / [ for fear that SV ] (〜するといけないから)", "形容詞: fearful"], "ja": "（恐れ、不安、〜を恐れる）", "streak": 0, "graduated": false}, {"no": 106, "pos": "名詞", "hi": "क्षमता (f) / योग्यता (f) / सामर्थ्य (m)", "en": "ability", "pron": "[ अबिलिटी ]", "links": ["[ one's ability to V ] (Vする能力)", "派生: able / disabled (心身障害のある)"], "ja": "（能力、〜できること）", "streak": 0, "graduated": false}, {"no": 107, "pos": "名詞", "hi": "दुर्घटना (f) / हादसा (m) / संयोग (m)", "en": "accident", "pron": "[ ऐक्सिडन्ट ]", "links": ["have an accident (事故にあう)", "[ by accident ] ＝ संयोग से (偶然に = accidentally)"], "ja": "(事故、偶然のできごと)", "streak": 0, "graduated": false}, {"no": 108, "pos": "名詞", "hi": "समुदाय (m) / समाज (m) / बिरादरी (f)", "en": "community", "pron": "[ कम्यूनिटी ]", "links": ["the international community (国際社会) / the scientific community (科学界)"], "ja": "（地域社会、共同体）", "streak": 0, "graduated": false}, {"no": 109, "pos": "名詞・形容詞", "hi": "औसत (m) / सामान्य", "en": "average", "pron": "[ ऐवरिज ]", "links": ["[ on (the/an) average ] ＝ औसतन (平均して)", "higher than average (平均より高い)"], "ja": "(平均、平均的な)", "streak": 0, "graduated": false}, {"no": 110, "pos": "名詞", "hi": "सफलता (f) / कामयाबी (f)", "en": "success", "pron": "[ सक्सेस ]", "links": ["①成功(不可算) ②成功したもの・人(可算: a great success)", "派生: successful / succeed in Ving (Vするのに成功する)"], "ja": "（成功、成功した人）", "streak": 0, "graduated": false}, {"no": 111, "pos": "名詞", "hi": "मनुष्य (m) / इंसान (m) / मानव (m)", "en": "human being", "pron": "[ ह्यूमन बीइंग ]", "links": ["総称は複数形 human beings / 関連: human (人間の・人間)"], "ja": "(人間、人類)", "streak": 0, "graduated": false}, {"no": 112, "pos": "名詞", "hi": "राय (f) / विचार (m) / मत (m)", "en": "opinion", "pron": "[ अपिन्यन ]", "links": ["in A's opinion / public opinion (世論)", "注意: say an opinion は不可 → state [give, express] an opinion"], "ja": "（意見、評価）", "streak": 0, "graduated": false}, {"no": 113, "pos": "名詞", "hi": "याद (f) / स्मृति (f) / याददाश्त (f)", "en": "memory", "pron": "[ मेमरी ]", "links": ["memories (思い出) / 動: memorize (याद करना・記憶する)", "memorial (記念館・記念の)"], "ja": "(記憶、記憶力、思い出)", "streak": 0, "graduated": false}, {"no": 114, "pos": "名詞", "hi": "टुकड़ा (m) / थोड़ा सा / ज़रा सा", "en": "bit", "pron": "[ बिट ]", "links": ["a (little) bit of A (少しのA)", "[ not a bit ] (少しも〜ない / cf. not a little = かなり)"], "ja": "(少量、少し)", "streak": 0, "graduated": false}, {"no": 115, "pos": "名詞", "hi": "संपर्क (m) / मेलजोल (m) / संपर्क करना", "en": "contact", "pron": "[ कॉन्टैक्ट ]", "links": ["[ come into [in] contact with A ] ＝ A से संपर्क करना", "注意: 動詞の contact は他動詞なので with 不要 (I contacted him.)"], "ja": "（接触、交流、〜と連絡をとる）", "streak": 0, "graduated": false}, {"no": 116, "pos": "名詞", "hi": "खून (m) / रक्त (m) / लहू (m)", "en": "blood", "pron": "[ ब्लड ]", "links": ["動: bleed (खून बहना 出血する)", "blood pressure (रक्तचाप 血圧) / blood type (血液型)"], "ja": "(血、血液、家系)", "streak": 0, "graduated": false}, {"no": 117, "pos": "名詞", "hi": "विश्वास (m) / मान्यता (f) / आस्था (f)", "en": "belief", "pron": "[ बिलीफ़ ]", "links": ["belief (+ in) / [ believe in A ] (①Aの存在を信じる ②Aの価値を信じる)"], "ja": "（信念、考え）", "streak": 0, "graduated": false}, {"no": 118, "pos": "名詞", "hi": "संदेह (m) / शक (m) / अविश्वास (m)", "en": "doubt", "pron": "[ डाउट ]", "links": ["There is no doubt that ~ / without (a) doubt / doubt if [whether] ~", "派生: doubtful / undoubtedly (疑いなく)"], "ja": "（疑い、不信、疑問に思う）", "streak": 0, "graduated": false}, {"no": 119, "pos": "名詞・動詞", "hi": "तारीख़ (f) / तिथि (f) / दिनांक (m) / मुलाक़ात (f)", "en": "date", "pron": "[ डेट ]", "links": ["out of date (時代遅れ) ↔ up to date (最新)", "[ date back to A ] (Aに遡る) / to date (今までに)"], "ja": "(日付、日程、デート、日付をつける)", "streak": 0, "graduated": false}, {"no": 120, "pos": "名詞", "hi": "प्रौद्योगिकी (f) / तकनीक (f) / शिल्पविज्ञान (m)", "en": "technology", "pron": "[ टेक्नॉलजी ]", "links": ["modern technology (आधुनिक तकनीक 現代の科学技術) / -ologyに強勢"], "ja": "(科学技術、工学)", "streak": 0, "graduated": false}, {"no": 121, "pos": "名詞", "hi": "भोजन (m) / खाना (m) / आहार (m)", "en": "meal", "pron": "[ मील ]", "links": ["have three meals a day / eat between meals (間食をとる)"], "ja": "(食事、食事の時)", "streak": 0, "graduated": false}, {"no": 122, "pos": "名詞", "hi": "बिक्री (f) / विक्रय (m) / सेल (f)", "en": "sale", "pron": "[ सेल ]", "links": ["sales (売上高) / for sale (売り物の) / on sale (安売りで) / salesclerk"], "ja": "(販売、売上高)", "streak": 0, "graduated": false}, {"no": 123, "pos": "名詞", "hi": "मज़ा (m) / आनंद (m) / मनोरंजन (m)", "en": "fun", "pron": "[ फ़न ]", "links": ["不可算 (be fun = 楽しい) / [ have fun (-ing) ] ＝ मज़ा करना", "形: funny (おかしい)"], "ja": "(楽しみ)", "streak": 0, "graduated": false}, {"no": 124, "pos": "名詞", "hi": "पर्यटक (m) / सैलानी (m) / यात्री (m)", "en": "tourist", "pron": "[ टूरिस्ट ]", "links": ["関連: tour (यात्रा 旅行) / tourism (पर्यटन 観光産業)"], "ja": "(観光客、旅行者)", "streak": 0, "graduated": false}, {"no": 125, "pos": "名詞", "hi": "लक्ष्य (m) / उद्देश्य (m) / मंज़िल (f)", "en": "goal", "pron": "[ गोल ]", "links": ["類義語: purpose, aim"], "ja": "（目的、ゴール）", "streak": 0, "graduated": false}, {"no": 126, "pos": "代名詞", "hi": "कोई नहीं / कुछ भी नहीं", "en": "none", "pron": "[ नन ]", "links": ["none of the + 名詞 (不可算も可 / 2者は neither)", "None of your business."], "ja": "(どれも〜ない、誰一人〜ない)", "streak": 0, "graduated": false}, {"no": 127, "pos": "名詞", "hi": "शोर (m) / आवाज़ (f) / कोलाहल (m)", "en": "noise", "pron": "[ नॉइज़ ]", "links": ["[ make a noise ] ＝ शोर करना / 形: noisy (शोरगुल वाला・うるさい)"], "ja": "(音、騒音)", "streak": 0, "graduated": false}, {"no": 128, "pos": "名詞", "hi": "उड़ान (f) / फ़्लाइट (f)", "en": "flight", "pron": "[ फ़्लाइट ]", "links": ["fly の名詞形 / a direct flight to A (直行便) / flight attendant (客室乗務員)"], "ja": "(飛行、〈飛行機の〉便)", "streak": 0, "graduated": false}, {"no": 129, "pos": "名詞・動詞", "hi": "डाक (f) / पत्र (m) / मेल (m)", "en": "mail", "pron": "[ मेल ]", "links": ["不可算 (by air mail) / 動 [ mail करना ] (郵送する) / e-mail (可算)"], "ja": "(郵便、〜を郵送する)", "streak": 0, "graduated": false}, {"no": 130, "pos": "名詞", "hi": "गैस (f) / पेट्रोल (m) / ईंधन (m)", "en": "gas", "pron": "[ गैस ]", "links": ["run out of gas / gas station / natural gas / greenhouse gas (温室効果ガス)"], "ja": "(ガス、気体、ガソリン)", "streak": 0, "graduated": false}, {"no": 131, "pos": "名詞", "hi": "नुक़सान (m) / क्षति (f) / हानि (f)", "en": "damage", "pron": "[ डैमिज ]", "links": ["[ do [cause] damage to A ] ＝ [ do A damage ] (give damage は不可)", "不可算名詞 (damages は「賠償金」)"], "ja": "（害、損害、賠償金）", "streak": 0, "graduated": false}, {"no": 132, "pos": "名詞", "hi": "पन्ना (m) / काग़ज़ (m) / चादर (f)", "en": "sheet", "pron": "[ शीट ]", "links": ["answer sheet (解答用紙) / two sheets of paper (2枚の紙)"], "ja": "(1枚の紙、用紙、シーツ)", "streak": 0, "graduated": false}, {"no": 133, "pos": "名詞・動詞", "hi": "खेत (m) / कृषि भूमि (f) / फ़ार्म (m)", "en": "farm", "pron": "[ फ़ार्म ]", "links": ["work on a farm / 派生: farming (खेती 農耕) / farmer (किसान 農民)"], "ja": "(農場、飼育場、〈土地〉を耕作する)", "streak": 0, "graduated": false}, {"no": 134, "pos": "名詞", "hi": "दवा (f) / औषधि (f) / नशीला पदार्थ (m)", "en": "drug", "pron": "[ ड्रग ]", "links": ["①薬 (日常語は medicine) ②ドラッグ・麻薬"], "ja": "(薬、ドラッグ)", "streak": 0, "graduated": false}, {"no": 135, "pos": "名詞・動詞", "hi": "पद (m) / डाक (f) / पोस्ट (f) / खंभा (m)", "en": "post", "pron": "[ पोस्ट ]", "links": ["動 [ post करना ] (投函・投稿する) / 接頭辞 post-A (Aの後) ↔ pre-A"], "ja": "(郵便、地位・職、投稿)", "streak": 0, "graduated": false}, {"no": 136, "pos": "名詞・動詞", "hi": "गंध (f) / खुशबू (f) / महक (f) / सूँघना", "en": "smell", "pron": "[ स्मेल ]", "links": ["動 [ smell करना ] (においをかぐ) / [ smell होना ] (〜のにおいがする・進行形不可)"], "ja": "(におい、香り、〜のにおいをかぐ)", "streak": 0, "graduated": false}, {"no": 137, "pos": "名詞・動詞", "hi": "नर्स (f) / परिचारिका (f) / देखभाल करना", "en": "nurse", "pron": "[ नर्स ]", "links": ["動 [ nurse करना ] (看病する) / nursing home (介護施設)"], "ja": "(看護師、〜を看護する)", "streak": 0, "graduated": false}, {"no": 138, "pos": "名詞", "hi": "अतिथि (m) / मेहमान (m/f)", "en": "guest", "pron": "[ गेस्ट ]", "links": ["対義語: host (主催者、接待する人)"], "ja": "（招かれた客、ホテルの客）", "streak": 0, "graduated": false}, {"no": 139, "pos": "名詞・動詞", "hi": "मार्गदर्शक (m) / गाइड (m/f) / मार्गदर्शन करना", "en": "guide", "pron": "[ गाइड ]", "links": ["動 [ guide करना ] (मार्गदर्शन करना) / guide dog / guidance (मार्गदर्शन)"], "ja": "(案内、ガイド、〜を案内する)", "streak": 0, "graduated": false}, {"no": 140, "pos": "名詞・動詞", "hi": "प्रवाह (m) / बहाव (m) / बहना", "en": "flow", "pron": "[ फ़्लो ]", "links": ["動 [ flow होना ] ＝ बहना (流れる) / blood flow (रक्त प्रवाह 血流)"], "ja": "(流れ、流れる)", "streak": 0, "graduated": false}, {"no": 141, "pos": "名詞・動詞", "hi": "जल्दी (f) / हड़बड़ी (f) / जल्दबाज़ी (f)", "en": "hurry", "pron": "[ हरी ]", "links": ["[ be in a hurry ] ＝ जल्दी में होना (急いでいる) / [ hurry up ] (急ぐ)"], "ja": "(急ぎ、急ぐ)", "streak": 0, "graduated": false}, {"no": 142, "pos": "名詞", "hi": "पैमाना (m) / स्तर (m) / माप (f)", "en": "scale", "pron": "[ स्केल ]", "links": ["[ on a A scale ] (例: on a large scale ＝ 大規模に)"], "ja": "（規模、スケール、物差し）", "streak": 0, "graduated": false}, {"no": 143, "pos": "名詞・動詞", "hi": "साक्षात्कार (m) / इंटरव्यू (m) / भेंटवार्ता (f)", "en": "interview", "pron": "[ इन्टरव्यू ]", "links": ["動 [ interview करना ] (他動詞・前置詞不要) / job interview (就職の面接)"], "ja": "(面接、面談、会見、インタビューする)", "streak": 0, "graduated": false}, {"no": 144, "pos": "名詞・動詞", "hi": "मज़ाक़ (m) / चुटकुला (m) / परिहास (m)", "en": "joke", "pron": "[ जोक ]", "links": ["[ tell a joke ] ＝ चुटकुला सुनाना (冗談を言う) / You must be joking."], "ja": "(冗談、しゃれ、冗談を言う)", "streak": 0, "graduated": false}, {"no": 145, "pos": "名詞", "hi": "श्रृंखला (f) / क्रम (m) / सिलसिला (m)", "en": "series", "pron": "[ सीरीज़ ]", "links": ["[ a series of A ] (単複同形)"], "ja": "（一連のA、シリーズもの）", "streak": 0, "graduated": false}, {"no": 146, "pos": "名詞", "hi": "त्रुटि (f) / ग़लती (f) / भूल (f)", "en": "error", "pron": "[ एरर ]", "links": ["[ make an error in grammar ] ＝ [ व्याकरण (m) में ग़लती करना ] (= mistake)", "[ spelling error ] ＝ [ वर्तनी (f) की त्रुटि ]"], "ja": "(〈不注意などによる〉誤り)", "streak": 0, "graduated": false}, {"no": 147, "pos": "名詞・動詞", "hi": "स्थान (m) / धब्बा (m) / पहचानना / देखना", "en": "spot", "pron": "[ स्पॉट ]", "links": ["[ on the spot ] ＝ [ तुरंत / उसी स्थान पर ] (= at once)", "[ spot him in the crowd ] ＝ [ भीड़ में उसे पहचान लेना / देख लेना ]"], "ja": "(①地点、場所、名所 ②しみ、斑点；①〜を見つける ②〜を汚す)", "streak": 0, "graduated": false}, {"no": 148, "pos": "名詞・形容詞", "hi": "रिक्त स्थान (m) / खाली / कोरा", "en": "blank", "pron": "[ ब्लैंक ]", "links": ["[ Fill in the blanks. ] ＝ [ रिक्त स्थान भरें ]", "[ blank space ] ＝ [ खाली जगह (f) ]"], "ja": "(空欄、空白；空白の、白紙の)", "streak": 0, "graduated": false}, {"no": 149, "pos": "名詞", "hi": "अभिनेता (m) / कलाकार (m/f)", "en": "actor", "pron": "[ ऐक्टर ]", "links": ["[ become a movie actor ] ＝ [ फ़िल्म अभिनेता बनना ]", "विलोम: actress (अभिनेत्री f)"], "ja": "(俳優、役者)", "streak": 0, "graduated": false}, {"no": 150, "pos": "名詞", "hi": "गणित (m)", "en": "mathematics", "pron": "[ मैथमैटिक्स ]", "links": ["略称: math (不可算・単数扱い)", "形容詞/名詞: mathematical (गणितीय), mathematician (गणितज्ञ m/f)"], "ja": "(数学)", "streak": 0, "graduated": false}, {"no": 151, "pos": "名詞", "hi": "गृहकार्य (m) / होमवर्क (m)", "en": "homework", "pron": "[ होमवर्क ]", "links": ["[ do homework ] ＝ [ गृहकार्य करना ] (不可算名詞: a lot of homework)"], "ja": "(宿題)", "streak": 0, "graduated": false}, {"no": 152, "pos": "名詞", "hi": "स्नान (m) / नहाना (m) / स्नानघर (m)", "en": "bath", "pron": "[ बाथ ]", "links": ["[ take a bath ] ＝ [ स्नान करना / नहाना ]", "関連: bathroom (स्नानघर m), bathe (नहाना / तैरना)"], "ja": "(入浴；風呂（場）)", "streak": 0, "graduated": false}, {"no": 153, "pos": "名詞・動詞", "hi": "खंड (m) / मोहल्ला (m) / रोकना / अवरुद्ध करना", "en": "block", "pron": "[ ब्लॉक ]", "links": ["[ walk two blocks ] ＝ [ दो ब्लॉक पैदल चलना ]", "[ building block ] ＝ [ आधारभूत इकाई (f) / निर्माण खंड (m) ]"], "ja": "(①ブロック、かたまり ②街の区画；〜をふさぐ、阻止する)", "streak": 0, "graduated": false}, {"no": 154, "pos": "名詞", "hi": "सैनिक (m) / सिपाही (m)", "en": "soldier", "pron": "[ सोल्जर ]", "links": ["[ US soldiers ] ＝ [ अमेरिकी सैनिक ]"], "ja": "(（陸軍の）兵士、軍人)", "streak": 0, "graduated": false}, {"no": 155, "pos": "名詞", "hi": "यात्रा (f) / सफ़र (m)", "en": "journey", "pron": "[ जर्नी ]", "links": ["[ make a long journey ] ＝ [ लंबी यात्रा करना ]", "関連: travel (यात्रा), trip (छोटी यात्रा), tour (दौरा / भ्रमण)"], "ja": "(旅行)", "streak": 0, "graduated": false}, {"no": 156, "pos": "名詞・動詞", "hi": "मेज़बान (m/f) / आयोजक (m/f) / मेज़बानी करना", "en": "host", "pron": "[ होस्ट ]", "links": ["[ the host country ] ＝ [ मेज़बान देश (m) ] / [ host family ] ＝ [ मेज़बान परिवार (m) ]", "[ a host of A ] ＝ [ ढेर सारे A ] / संज्ञा: hostess (महिला मेज़बान f)"], "ja": "(（行事などの）主催者、接待する人；〜を主催する)", "streak": 0, "graduated": false}, {"no": 157, "pos": "名詞", "hi": "मार्ग (m) / रास्ता (m)", "en": "route", "pron": "[ रूट ]", "links": ["[ the shortest route to Korea ] ＝ [ कोरिया जाने का सबसे छोटा रास्ता ]"], "ja": "(道、ルート、経路；方法)", "streak": 0, "graduated": false}, {"no": 158, "pos": "名詞", "hi": "थाली (f) / प्लेट (f) / पट्टिका (f)", "en": "plate", "pron": "[ प्लेट ]", "links": ["[ eat from plates of gold ] ＝ [ सोने की थालियों में खाना ]"], "ja": "(①皿、平皿 ②（金属などの）板；表札；ナンバープレート)", "streak": 0, "graduated": false}, {"no": 159, "pos": "名詞", "hi": "हास्य (m) / विनोद (m) / हँसी-मज़ाक (m)", "en": "humor", "pron": "[ ह्यूमर ]", "links": ["[ have a sense of humor ] ＝ [ हास्य बोध (m) होना ]", "形容詞: humorous (हास्यपूर्ण / मज़ाकिया)"], "ja": "(ユーモア)", "streak": 0, "graduated": false}, {"no": 160, "pos": "名詞", "hi": "घास (f)", "en": "grass", "pron": "[ ग्रास ]", "links": ["[ sit on the green grass ] ＝ [ हरी घास पर बैठना ]", "[ grass-roots movement ] ＝ [ ज़मीनी आंदोलन (m) ] / संज्ञा: lawn (लॉन / घास का मैदान m)"], "ja": "(草、草地)", "streak": 0, "graduated": false}, {"no": 161, "pos": "名詞・動詞", "hi": "नक़द (m) / नक़दी (f) / भुनाना", "en": "cash", "pron": "[ कैश ]", "links": ["[ pay $1,000 in cash ] ＝ [ नक़द 1,000 डॉलर का भुगतान करना ]"], "ja": "(現金；〈小切手など〉を現金に換える)", "streak": 0, "graduated": false}, {"no": 162, "pos": "名詞", "hi": "समुद्र तट (m) / तटीय क्षेत्र (m)", "en": "coast", "pron": "[ कोस्ट ]", "links": ["[ on the west coast ] ＝ [ पश्चिमी तट पर ]", "関連: beach (समुद्र तट / रेतीला तट m), seaside (समुद्र किनारा m)"], "ja": "(海岸地域、沿岸)", "streak": 0, "graduated": false}, {"no": 163, "pos": "名詞", "hi": "वेतन (m) / तनख़्वाह (f)", "en": "salary", "pron": "[ सैलरी ]", "links": ["[ get a high salary ] ＝ [ ऊँचा वेतन पाना ] (high / low salary を使う)"], "ja": "(給料)", "streak": 0, "graduated": false}, {"no": 164, "pos": "名詞", "hi": "नायक (m) / वीर (m)", "en": "hero", "pron": "[ हीरो ]", "links": ["[ become a national hero ] ＝ [ राष्ट्रीय नायक बनना ]", "関連: heroine (नायिका f), heroic (वीरतापूर्ण)"], "ja": "(英雄；（物語の）主人公)", "streak": 0, "graduated": false}, {"no": 165, "pos": "名詞", "hi": "अंतर (m) / खाई (f) / दरार (f)", "en": "gap", "pron": "[ गैप ]", "links": ["[ the gap between rich and poor ] ＝ [ अमीर और ग़रीब के बीच की खाई ]", "[ generation gap ] ＝ [ पीढ़ी का अंतर (m) ]"], "ja": "(格差、へだたり)", "streak": 0, "graduated": false}, {"no": 166, "pos": "名詞・動詞", "hi": "रक्षक (m) / पहरेदार (m) / रक्षा (f) करना", "en": "guard", "pron": "[ गार्ड ]", "links": ["[ be caught by a guard ] ＝ [ पहरेदार द्वारा पकड़ा जाना ]", "[ guard against A ] ＝ [ A से सावधान रहना / बचाव करना ]"], "ja": "(守衛、ガードマン；〜を保護する；（+against A）Aに用心する)", "streak": 0, "graduated": false}, {"no": 167, "pos": "名詞・動詞", "hi": "आसानी (f) / आराम (m) / कम करना (दर्द आदि)", "en": "ease", "pron": "[ ईज़ ]", "links": ["[ with ease ] ＝ [ आसानी से ] (= easily) / [ at ease ] ＝ [ आराम से / निश्चिंत ]", "形容詞: easy (आसान)"], "ja": "(楽、安心；容易さ；〈苦痛・緊張など〉をやわらげる)", "streak": 0, "graduated": false}, {"no": 168, "pos": "名詞", "hi": "सेना (f) / फ़ौज (f) / बड़ी संख्या (f)", "en": "army", "pron": "[ आर्मी ]", "links": ["[ join the British army ] ＝ [ ब्रिटिश सेना में शामिल होना ]", "[ an army of workers ] ＝ [ मज़दूरों की बड़ी भीड़ ] / संज्ञा: navy (नौसेना f)"], "ja": "(①軍隊；陸軍 ②（an 〜 of ...）…の大群、大勢の…)", "streak": 0, "graduated": false}, {"no": 169, "pos": "名詞・動詞", "hi": "लड़ाई (f) / युद्ध (m) / संघर्ष (m) करना", "en": "battle", "pron": "[ बैटल ]", "links": ["[ the Battle of Sekigahara ] ＝ [ सेकीगहारा का युद्ध ]"], "ja": "(（ある地域での）戦い、戦闘；闘争；戦う)", "streak": 0, "graduated": false}, {"no": 170, "pos": "名詞", "hi": "शिष्य (m) / छात्र (m) / छात्रा (f)", "en": "pupil", "pron": "[ प्यूपिल ]", "links": ["[ teach pupils ] ＝ [ छात्रों को पढ़ाना ]", "[ primary [elementary] school pupil ] ＝ [ प्राथमिक विद्यालय का छात्र ]"], "ja": "(生徒、児童；弟子)", "streak": 0, "graduated": false}, {"no": 171, "pos": "名詞", "hi": "अनुच्छेद (m) / पैराग्राफ़ (m)", "en": "paragraph", "pron": "[ पैराग्राफ़ ]", "links": ["[ in the second paragraph ] ＝ [ दूसरे अनुच्छेद में ]"], "ja": "(段落、パラグラフ；短い文章)", "streak": 0, "graduated": false}, {"no": 172, "pos": "名詞", "hi": "रहस्य (m) / पहेली (f)", "en": "mystery", "pron": "[ मिस्ट्री ]", "links": ["[ solve a mystery ] ＝ [ रहस्य सुलझाना ]", "形容詞: mysterious (रहस्यमय)"], "ja": "(謎、秘密)", "streak": 0, "graduated": false}, {"no": 173, "pos": "名詞", "hi": "कोयला (m)", "en": "coal", "pron": "[ कोल ]", "links": ["[ burn coal ] ＝ [ कोयला जलाना ]"], "ja": "(石炭、炭)", "streak": 0, "graduated": false}, {"no": 174, "pos": "名詞", "hi": "साइकिल (f) / मोटरसाइकिल (f)", "en": "bike", "pron": "[ बाइक ]", "links": ["[ ride a bike ] ＝ [ साइकिल चलाना ] (= bicycle)"], "ja": "(自転車；オートバイ)", "streak": 0, "graduated": false}, {"no": 175, "pos": "名詞・動詞", "hi": "मूर्ख (m/f) / बेवकूफ़ (m/f) / मूर्ख बनाना", "en": "fool", "pron": "[ फ़ूल ]", "links": ["[ make a fool of A ] ＝ [ A का मज़ाक उड़ाना / मूर्ख बनाना ]", "[ make a fool of oneself ] ＝ [ खुद को हँसी का पात्र बनाना ] / 形容詞: foolish (मूर्खतापूर्ण)"], "ja": "(ばか；〜をだます；ばかなことをする)", "streak": 0, "graduated": false}, {"no": 176, "pos": "名詞", "hi": "ख़ातिर / उद्देश्य (m) / कारण (m)", "en": "sake", "pron": "[ सेक ]", "links": ["[ for the sake of children ] ＝ [ बच्चों की ख़ातिर ]", "[ for its own sake ] ＝ [ केवल अपने ही उद्देश्य के लिए ]"], "ja": "(ため、目的、理由)", "streak": 0, "graduated": false}, {"no": 177, "pos": "名詞", "hi": "आदमी (m) / लड़का (m) / यार (m)", "en": "guy", "pron": "[ गाई ]", "links": ["[ He's a nice guy. ] ＝ [ वह एक अच्छा इंसान है ]", "[ you guys ] ＝ [ तुम लोग ] / [ bad guy ] ＝ [ खलनायक (m) ] (↔ good guy)"], "ja": "(男、やつ)", "streak": 0, "graduated": false}, {"no": 178, "pos": "名詞", "hi": "लाइसेंस (m) / अनुज्ञापत्र (m) / अनुमति (f)", "en": "license", "pron": "[ लाइसेंस ]", "links": ["[ get a driver's license ] ＝ [ ड्राइविंग लाइसेंस प्राप्त करना ] (take ではなく get を使う)"], "ja": "(免許、許可；免許証、許可証)", "streak": 0, "graduated": false}, {"no": 179, "pos": "名詞", "hi": "स्थिति (f) / परिस्थिति (f) / हालात (m)", "en": "situation", "pron": "[ सिचुएशन ]", "links": ["[ in a hopeless situation ] ＝ [ निराशाजनक स्थिति में ]", "形容詞: situated (स्थित = located)"], "ja": "(状況、事態、立場)", "streak": 0, "graduated": false}, {"no": 180, "pos": "名詞・動詞", "hi": "लेबल (m) / पर्ची (f) / लेबल लगाना", "en": "label", "pron": "[ लेबल ]", "links": ["[ put a label on a bottle ] ＝ [ बोतल पर लेबल लगाना ]"], "ja": "(ラベル、レッテル、札；〜にラベルを貼る)", "streak": 0, "graduated": false}, {"no": 181, "pos": "名詞・動詞", "hi": "सहायता (f) / मदद (f) / सहायता करना", "en": "aid", "pron": "[ एड ]", "links": ["[ give aid to poor countries ] ＝ [ ग़रीब देशों को सहायता देना ] (= help, support)"], "ja": "(援助、支援；〜を援助する、助ける)", "streak": 0, "graduated": false}, {"no": 182, "pos": "名詞", "hi": "कपड़े (m) / वस्त्र (m)", "en": "clothes", "pron": "[ क्लोद्ज़ ]", "links": ["[ change clothes ] ＝ [ कपड़े बदलना ] (複数扱い)", "関連: cloth (कपड़ा m / पोंछा m), clothing (वस्त्र m - 不可算: an item of clothing)"], "ja": "(衣服、着るもの)", "streak": 0, "graduated": false}, {"no": 183, "pos": "名詞", "hi": "परछाई (f) / साया (m)", "en": "shadow", "pron": "[ शैडो ]", "links": ["[ the long shadow of a man ] ＝ [ एक आदमी की लंबी परछाई ] (輪郭のはっきりした影 / cf. shade)"], "ja": "(影；（不信などの）暗い影)", "streak": 0, "graduated": false}, {"no": 184, "pos": "名詞", "hi": "फ़्रिज (m) / प्रशीतक (m)", "en": "refrigerator", "pron": "[ रेफ़्रिजरेटर ]", "links": ["[ put the meat in the refrigerator ] ＝ [ मांस को फ़्रिज में रखना ] (略: fridge)"], "ja": "(冷蔵庫)", "streak": 0, "graduated": false}, {"no": 185, "pos": "名詞", "hi": "तल (m) / निचला हिस्सा (m)", "en": "bottom", "pron": "[ बॉटम ]", "links": ["[ at the bottom of the sea ] ＝ [ समुद्र के तल पर ]", "विलोम: top (शीर्ष m / सबसे ऊपर का)"], "ja": "(底；一番下の（の）、最下部の（の）)", "streak": 0, "graduated": false}, {"no": 186, "pos": "名詞・動詞", "hi": "ऋण (m) / क़र्ज़ (m) / उधार (m) देना", "en": "loan", "pron": "[ लोन ]", "links": ["[ a $100,000 bank loan ] ＝ [ 100,000 डॉलर का बैंक ऋण ]", "[ a bad loan ] ＝ [ डूबा हुआ क़र्ज़ / बुरा ऋण ]"], "ja": "(ローン、借金、貸付金；（利子を取って）〈金〉を貸す)", "streak": 0, "graduated": false}, {"no": 187, "pos": "名詞", "hi": "घुटना (m)", "en": "knee", "pron": "[ नी ]", "links": ["[ put my hands on my knees ] ＝ [ अपने घुटनों पर हाथ रखना ]", "関連: kneel (घुटने टेकना), elbow (कोहनी f), leg (टाँग f), foot (पैर m)"], "ja": "(ひざ)", "streak": 0, "graduated": false}, {"no": 188, "pos": "名詞", "hi": "वर्ग (m) / चौक (m) / चौराहा (m)", "en": "square", "pron": "[ स्क्वेयर ]", "links": ["[ 20 square miles ] ＝ [ 20 वर्ग मील ]", "関連: triangle (त्रिभुज m), cube (घन m)"], "ja": "(①正方形 ②（面積の単位）平方、2乗 ③（四角い）広場)", "streak": 0, "graduated": false}, {"no": 189, "pos": "名詞", "hi": "सीढ़ियाँ (f)", "en": "stairs", "pron": "[ स्टेयर्ज़ ]", "links": ["[ go down the stairs ] ＝ [ सीढ़ियों से नीचे जाना ]", "関連: upstairs (ऊपर की मंज़िल पर), downstairs (नीचे की मंज़िल पर)"], "ja": "(階段)", "streak": 0, "graduated": false}, {"no": 190, "pos": "名詞", "hi": "सिरदर्द (m)", "en": "headache", "pron": "[ हेडेक ]", "links": ["[ have a bad headache ] ＝ [ तेज़ सिरदर्द होना ]", "関連: stomachache (पेट दर्द m), toothache (दाँत दर्द m), ache (दर्द m / दर्द होना)"], "ja": "(頭痛)", "streak": 0, "graduated": false}, {"no": 191, "pos": "名詞", "hi": "पृष्ठभूमि (f) / परिवेश (m) / मंच सज्जा (f)", "en": "setting", "pron": "[ सेटिंग ]", "links": ["[ in their cultural setting ] ＝ [ उनके सांस्कृतिक परिवेश में ]"], "ja": "(背景、環境、（舞台などの）設定)", "streak": 0, "graduated": false}, {"no": 192, "pos": "名詞", "hi": "गुफ़ा (f)", "en": "cave", "pron": "[ केव ]", "links": ["[ go into a cave ] ＝ [ गुफ़ा के अंदर जाना ]"], "ja": "(洞くつ、洞穴)", "streak": 0, "graduated": false}, {"no": 193, "pos": "名詞・動詞", "hi": "जड़ (f) / मूल (m) / जड़ जमाना", "en": "root", "pron": "[ रूट ]", "links": ["[ the root of many misunderstandings ] ＝ [ कई ग़लतफ़हमियों की जड़ ]", "[ take root ] ＝ [ जड़ पकड़ना ] / [ grass-roots ] ＝ [ ज़मीनी स्तर का ] / संज्ञा: leaf (पत्ती f)"], "ja": "(①根 ②根源、元；（be rooted）根付いている)", "streak": 0, "graduated": false}, {"no": 194, "pos": "名詞", "hi": "आनंद (m) / ख़ुशी (f) / हर्ष (m)", "en": "joy", "pron": "[ जॉय ]", "links": ["[ shout with joy ] ＝ [ ख़ुशी से चिल्लाना ]", "形容詞: joyful (आनंदित / ख़ुश)"], "ja": "(喜び、うれしさ)", "streak": 0, "graduated": false}, {"no": 195, "pos": "名詞", "hi": "किनारा (m) / तट (m)", "en": "shore", "pron": "[ शोर ]", "links": ["[ walk on the shore ] ＝ [ किनारे पर टहलना ]", "関連: coast (तटीय क्षेत्र m)"], "ja": "(（海・湖・河の）岸)", "streak": 0, "graduated": false}, {"no": 196, "pos": "名詞", "hi": "आधी रात (f) / मध्यरात्रि (f)", "en": "midnight", "pron": "[ मिडनाइट ]", "links": ["[ go to bed at midnight ] ＝ [ आधी रात को सोने जाना ]", "विलोम: noon (दोपहर f)"], "ja": "(夜の12時（頃）)", "streak": 0, "graduated": false}, {"no": 197, "pos": "名詞", "hi": "कवि (m) / शायर (m)", "en": "poet", "pron": "[ पोएट ]", "links": ["[ a poet and a novelist ] ＝ [ एक कवि और एक उपन्यासकार ]", "関連: poem (कविता f), poetry (काव्य m - 不可算), novelist (उपन्यासकार m/f)"], "ja": "(詩人)", "streak": 0, "graduated": false}, {"no": 198, "pos": "名詞", "hi": "पत्रिका (f) / दैनिकी (f) / डायरी (f)", "en": "journal", "pron": "[ जर्नल ]", "links": ["[ a report in a scientific journal ] ＝ [ एक वैज्ञानिक पत्रिका में रिपोर्ट ]", "संज्ञा: journalism (पत्रकारिता f)"], "ja": "(雑誌、専門誌、新聞；日誌)", "streak": 0, "graduated": false}, {"no": 199, "pos": "名詞", "hi": "पुरस्कार (m) / इनाम (m)", "en": "prize", "pron": "[ प्राइज़ ]", "links": ["[ receive the Nobel Prize ] ＝ [ नोबेल पुरस्कार प्राप्त करना ]", "[ prize winner ] ＝ [ पुरस्कार विजेता (m/f) ]"], "ja": "(賞、賞品、景品)", "streak": 0, "graduated": false}, {"no": 200, "pos": "名詞", "hi": "औज़ार (m) / उपकरण (m) / साधन (m)", "en": "tool", "pron": "[ टूल ]", "links": ["[ a tool for learning ] ＝ [ सीखने का एक साधन ]", "[ stone tool ] ＝ [ पत्थर का औज़ार ]"], "ja": "(道具、工具；手段)", "streak": 0, "graduated": false}, {"no": 201, "pos": "名詞", "hi": "विषय (m) / मुद्दा (m)", "en": "topic", "pron": "[ टॉपिक ]", "links": ["[ talk about the topic ] ＝ [ इस विषय पर बात करना ]", "[ major topic ] ＝ [ मुख्य विषय ]"], "ja": "(話題、論題；見出し)", "streak": 0, "graduated": false}, {"no": 202, "pos": "名詞・動詞", "hi": "लहर (f) / तरंग (f) / हाथ हिलाना / लहराना", "en": "wave", "pron": "[ वेव ]", "links": ["[ a sound wave ] ＝ [ ध्वनि तरंग (f) ] / [ wave goodbye ] ＝ [ हाथ हिलाकर विदा कहना ]", "[ heat wave ] ＝ [ लू / गर्मी की लहर ] / [ microwave ] ＝ [ माइक्रोवेव (m) ]"], "ja": "(波、波動；①揺れる ②〈人〉に手を振って挨拶する；〜を振る)", "streak": 0, "graduated": false}, {"no": 203, "pos": "名詞", "hi": "क्षेत्र (m) / इलाका (m)", "en": "area", "pron": "[ एरिया ]", "links": ["[ in many areas ] ＝ [ कई क्षेत्रों में ]"], "ja": "(①地域 ②（活動・学問などの）分野、領域)", "streak": 0, "graduated": false}, {"no": 204, "pos": "名詞・動詞", "hi": "नियंत्रण (m) / काबू (m) / नियंत्रण करना", "en": "control", "pron": "[ कंट्रोल ]", "links": ["[ have control over A ] ＝ [ A पर नियंत्रण होना ] / [ A be under control ] ＝ [ A नियंत्रण में होना ]", "[ gun control ] ＝ [ बंदूक नियंत्रण ] / संज्ञा: self-control (आत्म-नियंत्रण m)"], "ja": "(支配（力）、制圧、制御、規制；〜を支配する、制圧する)", "streak": 0, "graduated": false}, {"no": 205, "pos": "名詞", "hi": "सामंजस्य (m) / तालमेल (m) / सद्भाव (m)", "en": "harmony", "pron": "[ हार्मनी ]", "links": ["[ live in harmony with nature ] ＝ [ प्रकृति के साथ सामंजस्य बिठाकर रहना ]", "形容詞: harmonious (सामंजस्यपूर्ण)"], "ja": "(調和（+with）、ハーモニー)", "streak": 0, "graduated": false}, {"no": 206, "pos": "名詞・動詞", "hi": "संतुलन (m) / संतुलित करना", "en": "balance", "pron": "[ बैलेंस ]", "links": ["[ a balance between work and play ] ＝ [ काम और खेल के बीच संतुलन ]", "形容詞: balanced (संतुलित)"], "ja": "(バランス、つり合い；〜のつり合いをとる、〜を両立させる)", "streak": 0, "graduated": false}, {"no": 207, "pos": "名詞・動詞", "hi": "गर्मी (f) / ऊष्मा (f) / गर्म करना", "en": "heat", "pron": "[ हीट ]", "links": ["[ heat energy from the sun ] ＝ [ सूर्य से प्राप्त ऊष्मा ऊर्जा (f) ]"], "ja": "(熱、暑さ；〜を熱する；熱くなる)", "streak": 0, "graduated": false}, {"no": 208, "pos": "名詞・動詞", "hi": "अनुभव (m) / तजुर्बा (m) / अनुभव करना", "en": "experience", "pron": "[ एक्सपीरियंस ]", "links": ["[ have a wonderful experience ] ＝ [ एक शानदार अनुभव होना ]", "形容詞: experienced (अनुभवी)"], "ja": "(経験、体験；〜を経験する)", "streak": 0, "graduated": false}, {"no": 209, "pos": "名詞", "hi": "अधिकारी (m/f) / अफ़सर (m/f)", "en": "officer", "pron": "[ ऑफ़िसर ]", "links": ["[ a police officer ] ＝ [ पुलिस अधिकारी ] / [ an army officer ] ＝ [ सैन्य अधिकारी ]"], "ja": "(役人、公務員；将校)", "streak": 0, "graduated": false}, {"no": 210, "pos": "名詞", "hi": "यातायात (m) / ट्रैफ़िक (m)", "en": "traffic", "pron": "[ ट्रैफ़िक ]", "links": ["[ a traffic accident ] ＝ [ यातायात दुर्घटना (f) ]", "[ traffic jam ] ＝ [ ट्रैफ़िक जाम (m) ] / [ heavy traffic ] ＝ [ भारी यातायात ]"], "ja": "(交通（量）、（路上の）車・人)", "streak": 0, "graduated": false}, {"no": 211, "pos": "名詞", "hi": "पड़ोसी (m/f)", "en": "neighbor", "pron": "[ नेबर ]", "links": ["[ Love your neighbor as yourself. ] ＝ [ अपने पड़ोसी से अपने समान प्रेम करो ]", "संज्ञा/विशेषण: neighborhood (पड़ोस m / इलाका m), neighboring (पड़ोसी / आस-पास का)"], "ja": "(近所の人)", "streak": 0, "graduated": false}, {"no": 212, "pos": "名詞", "hi": "कक्षा (f) / श्रेणी (f) / अंक (m) / स्तर (m)", "en": "grade", "pron": "[ ग्रेड ]", "links": ["[ I am in the seventh grade. ] ＝ [ मैं सातवीं कक्षा में हूँ ] (大学の学年は year)"], "ja": "(①（小中高通じての）学年 ②成績 ③等級、段階)", "streak": 0, "graduated": false}, {"no": 213, "pos": "代名詞", "hi": "कोई भी / कोई", "en": "anybody", "pron": "[ एनीबॉडी ]", "links": ["[ Anybody can do that. ] ＝ [ कोई भी वह कर सकता है ] (= anyone)", "関連: somebody (कोई), nobody (कोई नहीं)"], "ja": "(誰でも、誰も)", "streak": 0, "graduated": false}, {"no": 214, "pos": "代名詞", "hi": "कुछ भी / कुछ", "en": "anything", "pron": "[ एनीथिंग ]", "links": ["[ I can't see anything. ] ＝ [ मुझे कुछ भी दिखाई नहीं दे रहा है ]", "注意: 勧誘の疑問文では something を使う (Would you like something to drink?)"], "ja": "(何でも、何も)", "streak": 0, "graduated": false}, {"no": 215, "pos": "名詞", "hi": "परिचारक (m) / सहायक (m/f) / सेवक (m)", "en": "attendant", "pron": "[ अटेंडेंट ]", "links": ["[ a flight attendant ] ＝ [ विमान परिचारिका (f) / परिचारक (m) ]"], "ja": "(接客係、案内係、世話人)", "streak": 0, "graduated": false}, {"no": 216, "pos": "名詞", "hi": "पिंजरा (m)", "en": "cage", "pron": "[ केज ]", "links": ["[ the tiger in the cage ] ＝ [ पिंजरे में बंद बाघ (m) ]"], "ja": "(（動物の）おり、鳥かご)", "streak": 0, "graduated": false}, {"no": 217, "pos": "名詞", "hi": "मोबाइल फ़ोन (m) / सेल फ़ोन (m)", "en": "cell phone", "pron": "[ सेल फ़ोन ]", "links": ["[ talk on the cell phone ] ＝ [ मोबाइल फ़ोन पर बात करना ] (〈英〉mobile phone)"], "ja": "(携帯電話)", "streak": 0, "graduated": false}, {"no": 218, "pos": "名詞", "hi": "चॉपस्टिक (f) / खाना खाने की सलाई (f)", "en": "chopstick", "pron": "[ चॉपस्टिक ]", "links": ["[ eat the fish with chopsticks ] ＝ [ चॉपस्टिक से मछली खाना ] / [ a pair of chopsticks ] ＝ [ चॉपस्टिक की एक जोड़ी ]"], "ja": "(はし)", "streak": 0, "graduated": false}, {"no": 219, "pos": "名詞", "hi": "ग्राहक (m/f)", "en": "customer", "pron": "[ कस्टमर ]", "links": ["[ customers of the restaurant ] ＝ [ रेस्तरां के ग्राहक ]", "関連: clerk (लिपिक / दुकान का कर्मचारी), visitor (आगंतुक), guest (मेहमान)"], "ja": "(（店などを利用する）客、顧客)", "streak": 0, "graduated": false}, {"no": 220, "pos": "名詞", "hi": "शब्दकोश (m)", "en": "dictionary", "pron": "[ डिक्शनरी ]", "links": ["[ look up the word in the dictionary ] ＝ [ शब्दकोश में शब्द देखना ]"], "ja": "(辞書)", "streak": 0, "graduated": false}, {"no": 221, "pos": "名詞・動詞", "hi": "अभियंता (m/f) / इंजीनियर (m/f)", "en": "engineer", "pron": "[ इंजीनियर ]", "links": ["[ a computer engineer ] ＝ [ कंप्यूटर इंजीनियर ]", "संज्ञा: engineering (अभियांत्रिकी f / इंजीनियरिंग f)"], "ja": "(技術者；〈遺伝子〉を操作する)", "streak": 0, "graduated": false}, {"no": 222, "pos": "名詞", "hi": "कोहरा (m) / धुंध (f)", "en": "fog", "pron": "[ फ़ॉग ]", "links": ["[ get lost in the fog ] ＝ [ कोहरे में रास्ता भटक जाना ]", "関連: mist (हल्की धुंध f), frost (पाला m)"], "ja": "(霧)", "streak": 0, "graduated": false}, {"no": 223, "pos": "名詞", "hi": "स्वतंत्रता (f) / आज़ादी (f)", "en": "freedom", "pron": "[ फ़्रीडम ]", "links": ["[ fight for freedom ] ＝ [ स्वतंत्रता के लिए लड़ना ]", "[ freedom of speech ] ＝ [ अभिव्यक्ति (f) की स्वतंत्रता ]"], "ja": "(自由)", "streak": 0, "graduated": false}, {"no": 224, "pos": "名詞・動詞", "hi": "पार्सल (m) / पैकेट (m) / पैक करना", "en": "package", "pron": "[ पैकेज ]", "links": ["[ send a package to France ] ＝ [ फ़्रांस को पार्सल भेजना ]", "[ package tour ] ＝ [ पैकेज टूर (m) ] / संज्ञा: parcel〈英〉(पार्सल m)"], "ja": "(①包装、パッケージ ②小包 ③セット、パック；〜を梱包する)", "streak": 0, "graduated": false}, {"no": 225, "pos": "名詞", "hi": "पति (m)", "en": "husband", "pron": "[ हज़बैंड ]", "links": ["[ husband and wife ] ＝ [ पति और पत्नी ]", "विलोम: wife (पत्नी f)"], "ja": "(夫)", "streak": 0, "graduated": false}, {"no": 226, "pos": "名詞", "hi": "बालवाड़ी (f) / किंडरगार्टन (m)", "en": "kindergarten", "pron": "[ किंडरगार्टन ]", "links": ["[ a kindergarten teacher ] ＝ [ बालवाड़ी की शिक्षिका (f) / शिक्षक (m) ]", "関連: preschool (पूर्व-विद्यालय m)"], "ja": "(幼稚園)", "streak": 0, "graduated": false}, {"no": 227, "pos": "名詞", "hi": "भाग्य (m) / क़िस्मत (f)", "en": "luck", "pron": "[ लक ]", "links": ["[ Good luck! ] ＝ [ शुभकामनाएँ (f) / सौभाग्य हो! ]", "形容詞/副詞: lucky (भाग्यशाली), luckily (सौभाग्य से)"], "ja": "(（幸）運、つき、めぐり合わせ)", "streak": 0, "graduated": false}, {"no": 228, "pos": "名詞", "hi": "मंदिर (m) / देवालय (m)", "en": "temple", "pron": "[ टेम्पल ]", "links": ["[ a Greek temple ] ＝ [ एक यूनानी मंदिर ]", "関連: shrine (तीर्थस्थल m / पवित्र स्थान m)"], "ja": "(①寺院、聖堂、神殿 ②こめかみ)", "streak": 0, "graduated": false}, {"no": 229, "pos": "名詞", "hi": "आंदोलन (m) / गति (f) / हरकत (f)", "en": "movement", "pron": "[ मूवमेंट ]", "links": ["[ the movement of her eyes ] ＝ [ उसकी आँखों की हरकत ]", "[ a political movement ] ＝ [ एक राजनीतिक आंदोलन ] / क्रिया: move (हिलना / स्थानांतरित होना)"], "ja": "(運動、動き、動作、移動；社会的［政治的］運動)", "streak": 0, "graduated": false}, {"no": 230, "pos": "名詞", "hi": "टुकड़ा (m) / हिस्सा (m) / रचना (f)", "en": "piece", "pron": "[ पीस ]", "links": ["[ a piece of paper ] ＝ [ काग़ज़ का एक टुकड़ा ] (不可算名詞を数える時に使う)"], "ja": "(ひとつ；部分；作品)", "streak": 0, "graduated": false}, {"no": 231, "pos": "名詞", "hi": "सैर-सपाटा (m) / दर्शनीय स्थलों की यात्रा (f)", "en": "sightseeing", "pron": "[ साइटसीइंग ]", "links": ["[ go sightseeing in Venice ] ＝ [ वेनिस में सैर-सपाटा करने जाना ] (※go sightseeing to は不可)", "संज्ञा: sight (दृष्टि f / दृश्य m)"], "ja": "(観光、見物)", "streak": 0, "graduated": false}, {"no": 232, "pos": "名詞", "hi": "कठिनाई (f) / परेशानी (f) / मुसीबत (f)", "en": "trouble", "pron": "[ ट्रबल ]", "links": ["[ have trouble finding a job ] ＝ [ नौकरी ढूँढने में कठिनाई होना ]", "[ The trouble is that ~ ] ＝ [ परेशानी यह है कि ~ ] / 形容詞: troublesome (कष्टदायक)"], "ja": "(悩み、苦労；もめごと)", "streak": 0, "graduated": false}, {"no": 233, "pos": "形容詞", "hi": "अलग / भिन्न", "en": "different", "pron": "[ डिफ़रेंट ]", "links": ["[ be different from A ] ＝ [ A से अलग होना ] / [ be different in A ] ＝ [ A के मामले में अलग होना ]", "संज्ञा/क्रिया: difference (अंतर m), differ (भिन्न होना)"], "ja": "(異なる、違う)", "streak": 0, "graduated": false}, {"no": 234, "pos": "形容詞", "hi": "निश्चित / आश्वस्त / पक्का", "en": "sure", "pron": "[ श्योर ]", "links": ["[ be sure of [about] A / that ~ ] ＝ [ A के बारे में / कि ~ आश्वस्त होना ]", "[ be sure to V ] ＝ [ निश्चित रूप से V करना ] (= certain)"], "ja": "(①Aを確信している ②（be sure to V）きっとVする、Vするのは確実である)", "streak": 0, "graduated": false}, {"no": 235, "pos": "形容詞", "hi": "कठिन / मुश्किल", "en": "difficult", "pron": "[ डिफ़िकल्ट ]", "links": ["[ A is difficult to V ] ＝ [ A को V करना कठिन है ] / [ It is difficult for A to V ]", "संज्ञा: difficulty (कठिनाई f) / [ have difficulty (in) Ving ]"], "ja": "(難しい；気難しい)", "streak": 0, "graduated": false}, {"no": 236, "pos": "形容詞・副詞", "hi": "सबसे कम / न्यूनतम", "en": "least", "pron": "[ लीस्ट ]", "links": ["[ at least ] ＝ [ कम से कम ]", "[ (not) ... in the least ] ＝ [ बिल्कुल भी नहीं ] (= not ... at all)"], "ja": "(最も小さい、最も少ない)", "streak": 0, "graduated": false}, {"no": 237, "pos": "形容詞", "hi": "वैश्विक / विश्वव्यापी", "en": "global", "pron": "[ ग्लोबल ]", "links": ["[ global warming ] ＝ [ वैश्विक तापमान वृद्धि (f) / ग्लोबल वार्मिंग ]", "संज्ञा: globalization (वैश्वीकरण m), globe (पृथ्वी f / ग्लोब m)"], "ja": "(世界的な、地球規模の)", "streak": 0, "graduated": false}, {"no": 238, "pos": "形容詞・代名詞", "hi": "कई / कुछ / अनेक", "en": "several", "pron": "[ सेवरल ]", "links": ["[ several years ago ] ＝ [ कई साल पहले ] (3〜10程度の数)"], "ja": "(いくつかの、かなりの；いくつかのもの)", "streak": 0, "graduated": false}, {"no": 239, "pos": "形容詞", "hi": "विदेशी", "en": "foreign", "pron": "[ फ़ॉरेन ]", "links": ["[ learn a foreign language ] ＝ [ एक विदेशी भाषा (f) सीखना ]", "संज्ञा: foreigner (विदेशी व्यक्ति m/f)"], "ja": "(外国の)", "streak": 0, "graduated": false}, {"no": 240, "pos": "形容詞", "hi": "पूरा / संपूर्ण / समस्त", "en": "whole", "pron": "[ होल ]", "links": ["[ my whole life ] ＝ [ मेरा पूरा जीवन (m) ] (the whole + 単数名詞)", "[ as a whole ] ＝ [ समग्र रूप से ] / [ on the whole ] ＝ [ कुल मिलाकर ] / 副詞: wholly"], "ja": "(すべての、全…、…全体)", "streak": 0, "graduated": false}, {"no": 241, "pos": "形容詞・副詞", "hi": "अकेला / केवल / मात्र", "en": "alone", "pron": "[ अलोन ]", "links": ["[ Leave me alone. ] ＝ [ मुझे अकेला छोड़ दो ]", "[ let alone A ] ＝ [ A की तो बात ही छोड़ो ] (否定文の後で)"], "ja": "(ひとりで、単独で；①ひとりで ②〜だけ)", "streak": 0, "graduated": false}, {"no": 242, "pos": "形容詞", "hi": "आवश्यक / ज़रूरी", "en": "necessary", "pron": "[ नेसेसरी ]", "links": ["[ It is necessary to V ] ＝ [ V करना आवश्यक है ]", "संज्ञा: necessity (आवश्यकता f / ज़रूरत f)"], "ja": "(必要な、なくてはならない)", "streak": 0, "graduated": false}, {"no": 243, "pos": "形容詞", "hi": "मुख्य / प्रमुख", "en": "main", "pron": "[ मेन ]", "links": ["[ the main reason ] ＝ [ मुख्य कारण (m) ] (= chief)", "क्रियाविशेषण: mainly (मुख्य रूप से)"], "ja": "(主な、主要な)", "streak": 0, "graduated": false}, {"no": 244, "pos": "形容詞", "hi": "प्रसिद्ध / मशहूर", "en": "famous", "pron": "[ फ़ेमस ]", "links": ["[ A be famous for B ] ＝ [ A, B के लिए प्रसिद्ध है ]", "[ A be famous as B ] ＝ [ A, B के रूप में प्रसिद्ध है ] / संज्ञा: fame (प्रसिद्धि f)"], "ja": "(有名な、名高い)", "streak": 0, "graduated": false}, {"no": 245, "pos": "形容詞", "hi": "भयभीत / डरा हुआ / चिंतित", "en": "afraid", "pron": "[ अफ़्रेड ]", "links": ["[ be afraid of A / Ving ] ＝ [ A से / V करने से डरना ] (= fear A)", "[ be afraid to V ] ＝ [ डर के मारे V न कर पाना ]", "[ be afraid (that) ~ ] ＝ [ आशंका होना कि ~ / खेद है कि ~ ]", "[ I'm afraid so / not ] ＝ [ अफ़सोस है कि ऐसा ही है / नहीं है ]"], "ja": "(（人が）恐れる、心配する)", "streak": 0, "graduated": false}, {"no": 246, "pos": "形容詞・動詞", "hi": "समान / बराबर / बराबरी (f) करना", "en": "equal", "pron": "[ ईक्वल ]", "links": ["[ be equal to A ] ＝ [ A के बराबर होना / A का सामना करने में सक्षम होना ]", "[ equal करना ] ＝ [ के बराबर होना ]", "संज्ञा: equality (समानता f)"], "ja": "(平等な、等しい、匹敵する；〜に等しい)", "streak": 0, "graduated": false}, {"no": 247, "pos": "形容詞", "hi": "गहरा / गहन", "en": "deep", "pron": "[ डीप ]", "links": ["संज्ञा: depth (गहराई f)", "क्रिया: deepen ([ deepen होना / करना ] ＝ गहरा होना / करना)", "विलोम: shallow (उथला)"], "ja": "(深い)", "streak": 0, "graduated": false}, {"no": 248, "pos": "形容詞", "hi": "व्यस्त / मसरूफ़ / भीड़भाड़ वाला", "en": "busy", "pron": "[ बिज़ी ]", "links": ["[ be busy with A ] ＝ [ A में व्यस्त होना ]", "[ be busy Ving ] ＝ [ V करने में व्यस्त होना ] (※busy to V は不可)", "[ The line is busy. ] ＝ [ फ़ोन व्यस्त है ]"], "ja": "(いそがしい、〈電話が〉話し中である、〈通りが〉交通量が多い)", "streak": 0, "graduated": false}, {"no": 249, "pos": "形容詞", "hi": "सत्य / सच्चा / सही / निष्ठावान", "en": "true", "pron": "[ ट्रू ]", "links": ["[ be true of A ] ＝ [ A पर लागू होना ]", "[ be true to A ] ＝ [ A के प्रति निष्ठावान होना ]", "[ come true ] ＝ [ सच होना / साकार होना ] / [ hold true ] ＝ [ लागू रहना ]", "संज्ञा: truth (सत्य m) / विलोम: false"], "ja": "(真実の、本物の、正確な)", "streak": 0, "graduated": false}, {"no": 250, "pos": "形容詞", "hi": "भारी / घना / तेज़ / गंभीर", "en": "heavy", "pron": "[ हेवी ]", "links": ["[ heavy rain ] ＝ [ भारी बारिश (f) ]", "[ heavy traffic ] ＝ [ भारी यातायात (m) ]", "ध्यान दें: 「重い病気」は serious disease [illness] (heavy は不可)"], "ja": "(重い；〈量や程度が〉大きい、ひどい)", "streak": 0, "graduated": false}, {"no": 251, "pos": "形容詞", "hi": "ख़तरनाक / जोखिम भरा", "en": "dangerous", "pron": "[ डेंजरस ]", "links": ["[ A be dangerous to V ] ＝ [ A में V करना ख़तरनाक है ] (The river is dangerous to swim in.)", "ध्यान दें: 「危険にさらされている」は in danger (His life is in danger.)", "संज्ञा: danger (ख़तरा m)"], "ja": "(（人などにとって）危険な、危害を加えそうな（+to）)", "streak": 0, "graduated": false}, {"no": 252, "pos": "形容詞", "hi": "चौड़ा / व्यापक / विस्तृत", "en": "wide", "pron": "[ वाइड ]", "links": ["विलोम: narrow (सँकरा)", "संज्ञा/क्रिया/क्रि.वि.: width (चौड़ाई f), widen, widely", "ध्यान दें: 「広い部屋」は large room (wide room は幅の広い部屋)"], "ja": "(〈幅が〉広い、広範囲にわたる)", "streak": 0, "graduated": false}, {"no": 253, "pos": "形容詞", "hi": "रोमांचक / उत्साहवर्धक", "en": "exciting", "pron": "[ एक्साइटिंग ]", "links": ["विशेषण (व्यक्ति): excited (उत्साहित / रोमांचित + about, at)", "क्रिया: excite ([ excite करना ] ＝ उत्साहित करना)", "संज्ञा: excitement (उत्साह m / रोमांच m)"], "ja": "(〈人を〉わくわくさせる、おもしろい)", "streak": 0, "graduated": false}, {"no": 254, "pos": "形容詞", "hi": "असंभव / नामुमकिन", "en": "impossible", "pron": "[ इम्पॉसिबल ]", "links": ["विलोम: possible (संभव)", "संरचना: [ It is impossible for A to V ] ＝ [ A के लिए V करना असंभव है ] (人は主語にできない)"], "ja": "(不可能な)", "streak": 0, "graduated": false}, {"no": 255, "pos": "形容詞・副詞", "hi": "दैनिक / रोज़ाना / प्रतिदिन", "en": "daily", "pron": "[ डेली ]", "links": ["विशेषण: daily ＝ everyday (our daily lives ＝ हमारा दैनिक जीवन)", "क्रियाविशेषण: daily ＝ every day (रोज़ाना)"], "ja": "(日常の；毎日、日ごとに)", "streak": 0, "graduated": false}, {"no": 256, "pos": "形容詞", "hi": "आश्चर्यचकित / हैरान", "en": "surprised", "pron": "[ सरप्राइज़्ड ]", "links": ["[ be surprised at [by] A ] ＝ [ A पर हैरान होना ]", "[ be surprised that ~ ] ＝ [ इस बात पर हैरान होना कि ~ ]", "संबंधित: surprise (आश्चर्य m), surprising, surprisingly"], "ja": "(〈人が〉驚いている、〈顔つきが〉驚いた)", "streak": 0, "graduated": false}, {"no": 257, "pos": "形容詞・名詞", "hi": "सार्वजनिक / आम / जनता (f)", "en": "public", "pron": "[ पब्लिक ]", "links": ["[ public opinion ] ＝ [ जनमत (m) ]", "[ in public ] ＝ [ सार्वजनिक रूप से / सबके सामने ] (↔ in private)", "संज्ञा: the public (आम जनता f)"], "ja": "(公の、公衆の；一般の人々、大衆)", "streak": 0, "graduated": false}, {"no": 258, "pos": "形容詞", "hi": "थका हुआ / ऊबा हुआ", "en": "tired", "pron": "[ टायर्ड ]", "links": ["[ be tired from A ] ＝ [ A से थका होना ] (疲れている)", "[ be tired of A / Ving ] ＝ [ A से / V करने से ऊब जाना ] (飽きている)", "विशेषण: tiring (थकाने वाला / उबाऊ)"], "ja": "(疲れた；飽きた、うんざりした)", "streak": 0, "graduated": false}, {"no": 259, "pos": "形容詞", "hi": "क्रोधित / नाराज़ / ग़ुस्सा", "en": "angry", "pron": "[ ऐंग्री ]", "links": ["[ be / get angry with [at] व्यक्ति ] ＝ [ किसी से नाराज़ होना ]", "[ be angry about [at] बात ] ＝ [ किसी बात पर ग़ुस्सा होना ]", "संज्ञा: anger (क्रोध m / ग़ुस्सा m)"], "ja": "(腹を立てた)", "streak": 0, "graduated": false}, {"no": 260, "pos": "形容詞", "hi": "जंगली / वन्य / बंजर", "en": "wild", "pron": "[ वाइल्ड ]", "links": ["संज्ञा: wildlife (वन्यजीव m ※集合的不可算名詞)"], "ja": "(野生の；荒涼とした)", "streak": 0, "graduated": false}, {"no": 261, "pos": "形容詞・名詞", "hi": "अँधेरा / गहरा (रंग) / अंधकार (m)", "en": "dark", "pron": "[ डार्क ]", "links": ["[ in the dark ] ＝ [ अँधेरे में ]", "संज्ञा: darkness (अंधकार m / अँधेरा m)"], "ja": "(〈はだ・髪・目が〉黒い、濃い茶色の；暗い；暗やみ)", "streak": 0, "graduated": false}, {"no": 262, "pos": "形容詞", "hi": "मृत / मरा हुआ / बुझा हुआ", "en": "dead", "pron": "[ डेड ]", "links": ["विलोम: alive, live, living (जीवित)", "संबंधित: die (मरना), die out (विलुप्त होना), death (मृत्यु f)", "ध्यान दें: [ He has been dead for two years. ] (死んで2年たつ / dying は死にかけている)"], "ja": "(死んだ、〈植物が〉枯れた、〈火などが〉消えた)", "streak": 0, "graduated": false}, {"no": 263, "pos": "形容詞", "hi": "सावधान / सतर्क / ध्यानपूर्वक", "en": "careful", "pron": "[ केयरफ़ुल ]", "links": ["[ be careful not to V ] ＝ [ सावधान रहना कि V न हो ]", "[ be careful about [of] A ] ＝ [ A के प्रति सावधान रहना ]", "क्रि.वि./विलोम: carefully (= with care), ↔ careless (लापरवाह)"], "ja": "(気をつける、注意深い)", "streak": 0, "graduated": false}, {"no": 264, "pos": "形容詞", "hi": "सामान्य / साधारण / मामूली", "en": "ordinary", "pron": "[ ऑर्डिनरी ]", "links": ["विलोम: extraordinary (असाधारण)"], "ja": "(普通の、並の)", "streak": 0, "graduated": false}, {"no": 265, "pos": "形容詞", "hi": "सस्ता / कम ख़र्च वाला / घटिया", "en": "cheap", "pron": "[ चीप ]", "links": ["विलोम: expensive (महँगा)", "[ stay at a cheap hotel ] ＝ [ सस्ते होटल में ठहरना ]", "ध्यान दें: salary / income には low や small を使う (My salary is low / cheap は不可)"], "ja": "(〈商品・サービスなどが〉安い、金がかからない；安っぽい)", "streak": 0, "graduated": false}, {"no": 266, "pos": "形容詞", "hi": "केंद्रीय / मुख्य / बीच का", "en": "central", "pron": "[ सेन्ट्रल ]", "links": ["[ central to A ] ＝ [ A के लिए केंद्रीय / मुख्य होना ]", "संज्ञा: center 〈英: centre〉 (केंद्र m)"], "ja": "(中央の、（〜にとって）中心的な)", "streak": 0, "graduated": false}, {"no": 267, "pos": "形容詞", "hi": "मिलनसार / मित्रवत / अनुकूल", "en": "friendly", "pron": "[ फ़्रेन्डली ]", "links": ["[ be friendly to A ] ＝ [ A के प्रति मित्रवत / दयालु होना ]", "[ be friendly with A ] ＝ [ A से दोस्ती / मेलजोल होना ]", "[ environmentally friendly ] ＝ [ पर्यावरण के अनुकूल ]", "संज्ञा: friendship (मित्रता f / दोस्ती f)"], "ja": "(親切な、仲がよい、人なつっこい)", "streak": 0, "graduated": false}, {"no": 268, "pos": "形容詞", "hi": "अद्वितीय / अनोखा / विशिष्ट", "en": "unique", "pron": "[ यूनीक ]", "links": ["[ be unique to A ] ＝ [ A के लिए विशिष्ट / अद्वितीय होना ]", "क्रियाविशेषण: uniquely (अद्वितीय रूप से)"], "ja": "(独特の、唯一の、特有の)", "streak": 0, "graduated": false}, {"no": 269, "pos": "形容詞", "hi": "प्रसन्न / ख़ुश / आनंदित", "en": "glad", "pron": "[ ग्लैड ]", "links": ["[ be glad to V ] ＝ [ V करके ख़ुश होना / ख़ुशी से V करना ] (= happy, pleased)", "[ be glad that ~ ] ＝ [ इस बात से ख़ुश होना कि ~ ]", "[ I'd be glad to. ] ＝ [ मुझे ख़ुशी होगी / ज़रूर ]"], "ja": "(〈人が〉うれしい；喜んで〜する)", "streak": 0, "graduated": false}, {"no": 270, "pos": "形容詞・代名詞", "hi": "एक और / दूसरा / अन्य", "en": "another", "pron": "[ अनदर ]", "links": ["[ find another way ] ＝ [ एक और रास्ता ढूँढना ]", "[ A is one thing; B is another. ] ＝ [ A एक बात है और B बिल्कुल अलग बात है ]"], "ja": "(もう1つ［1人］の；もう1つのもの［人］)", "streak": 0, "graduated": false}, {"no": 271, "pos": "形容詞", "hi": "चमकीला / उज्ज्वल / तेज़ (बुद्धिमान)", "en": "bright", "pron": "[ ब्राइट ]", "links": ["[ in the bright light ] ＝ [ तेज़ रोशनी में ]", "[ a bright child ] ＝ [ एक होशियार बच्चा (m) ]"], "ja": "(①〈光・色などが〉明るい、輝く ②頭がいい)", "streak": 0, "graduated": false}, {"no": 272, "pos": "形容詞", "hi": "नियमित / सामान्य / रोज़मर्रा का", "en": "regular", "pron": "[ रेग्युलर ]", "links": ["[ regular working hours ] ＝ [ नियमित काम के घंटे ]", "समानार्थी: usual (सामान्य)"], "ja": "(①いつもの、通常の ②規則正しい；定期的な)", "streak": 0, "graduated": false}, {"no": 273, "pos": "形容詞", "hi": "ग़रीब / निर्धन / ख़राब (गुणवत्ता) / कमज़ोर", "en": "poor", "pron": "[ पुअर ]", "links": ["[ be poor at A ] ＝ [ A में कमज़ोर / कच्चा होना ]", "[ poor countries ] ＝ [ ग़रीब देश ]"], "ja": "(①貧しい ②〈品質が〉粗末な ③下手な、不得意な)", "streak": 0, "graduated": false}, {"no": 274, "pos": "形容詞", "hi": "स्थिर / निरंतर / लगातार", "en": "constant", "pron": "[ कॉन्स्टन्ट ]", "links": ["[ keep a constant speed ] ＝ [ एक स्थिर गति (f) बनाए रखना ]", "क्रियाविशेषण: constantly (निरंतर / लगातार)"], "ja": "(不変の、一定の；休みない)", "streak": 0, "graduated": false}, {"no": 275, "pos": "形容詞・名詞", "hi": "व्यावसायिक / वाणिज्यिक / विज्ञापन (m)", "en": "commercial", "pron": "[ कमर्शल ]", "links": ["[ for commercial use ] ＝ [ व्यावसायिक उपयोग (m) के लिए ]", "[ commercial TV ] ＝ [ व्यावसायिक टेलीविज़न ]"], "ja": "(商業の、商業的な；広告、コマーシャル)", "streak": 0, "graduated": false}, {"no": 276, "pos": "形容詞", "hi": "स्थानीय / इलाके का", "en": "local", "pron": "[ लोकल ]", "links": ["[ local government ] ＝ [ स्थानीय सरकार (f) ]", "ध्यान दें: 「田舎の」は rural (local は「その土地の・地元の」)"], "ja": "(その土地の、地元の、現地の)", "streak": 0, "graduated": false}, {"no": 277, "pos": "形容詞", "hi": "निष्पक्ष / न्यायसंगत / उचित / काफ़ी", "en": "fair", "pron": "[ फ़ेयर ]", "links": ["[ It is fair to say so. ] ＝ [ ऐसा कहना उचित / न्यायसंगत है ]", "[ fair share ] ＝ [ उचित हिस्सा (m) ]"], "ja": "(①正当な、公正な ②かなりの)", "streak": 0, "graduated": false}, {"no": 278, "pos": "形容詞", "hi": "ईमानदार / सच्चा / निष्कपट", "en": "honest", "pron": "[ ऑनेस्ट ]", "links": ["[ Be honest with yourself. ] ＝ [ अपने प्रति ईमानदार रहें ]", "[ to be honest ] ＝ [ सच कहूँ तो ] (= to tell the truth)", "संज्ञा/विलोम: honesty (ईमानदारी f), ↔ dishonest (बेईमान)"], "ja": "(正直な、誠実な)", "streak": 0, "graduated": false}, {"no": 279, "pos": "形容詞", "hi": "गर्वित / अभिमानी / स्वाभिमानी", "en": "proud", "pron": "[ प्राउड ]", "links": ["[ be proud of A ] ＝ [ A पर गर्व होना ]", "संज्ञा: pride (गर्व m) / [ take pride in A ] / [ pride oneself on A ]"], "ja": "(誇りを持っている、自尊心のある)", "streak": 0, "graduated": false}, {"no": 280, "pos": "形容詞", "hi": "सोया हुआ / निद्रामग्न", "en": "asleep", "pron": "[ अस्लीप ]", "links": ["[ fall asleep ] ＝ [ सो जाना / नींद आ जाना ]", "[ be fast [sound] asleep ] ＝ [ गहरी नींद में सोया होना ]", "ध्यान दें: 名詞の前には置かない (a sleeping baby が正しい)"], "ja": "(眠って)", "streak": 0, "graduated": false}, {"no": 281, "pos": "形容詞・副詞", "hi": "ज़ोरदार / ऊँचा (आवाज़) / शोरगुल वाला", "en": "loud", "pron": "[ लाउड ]", "links": ["विलोम: low (धीमा)", "[ make a loud noise ] ＝ [ तेज़ शोर (m) करना ]", "क्रियाविशेषण: loudly (ज़ोर से), aloud (बोलकर / ज़ोर से पढ़ना)"], "ja": "(〈音・声が〉大きい、騒々しい、うるさい；大きな声［音］で)", "streak": 0, "graduated": false}, {"no": 282, "pos": "形容詞・名詞", "hi": "मुख्य / प्रमुख / प्रधान / मुखिया (m)", "en": "chief", "pron": "[ चीफ़ ]", "links": ["[ the chief reason ] ＝ [ मुख्य कारण (m) ]", "क्रियाविशेषण: chiefly (मुख्य रूप से = mainly)"], "ja": "(主な；最高位の；（組織の）長、チーフ)", "streak": 0, "graduated": false}, {"no": 283, "pos": "形容詞・副詞", "hi": "विदेशी / समुद्र पार का / विदेश में", "en": "overseas", "pron": "[ ओवरसीज़ ]", "links": ["[ overseas travel ] ＝ [ विदेश यात्रा (f) ]", "[ go overseas ] ＝ [ विदेश जाना ] (= abroad)"], "ja": "(海外の、外国の；海外へ；海外、外国)", "streak": 0, "graduated": false}, {"no": 284, "pos": "形容詞", "hi": "चतुर / होशियार / चालाक / निपुण", "en": "clever", "pron": "[ क्लेवर ]", "links": ["[ a very clever monkey ] ＝ [ एक बहुत चतुर बंदर (m) ]"], "ja": "(①利口な、器用な；ずるがしこい ②〈機械などが〉巧妙な)", "streak": 0, "graduated": false}, {"no": 285, "pos": "形容詞", "hi": "ऊपरी / उच्च / वरिष्ठ", "en": "upper", "pron": "[ अपर ]", "links": ["विलोम: lower (निचला)", "[ upper-class people ] ＝ [ उच्च वर्ग के लोग ]"], "ja": "(①上の方の、上部の ②上位の、上級の、上流の)", "streak": 0, "graduated": false}, {"no": 286, "pos": "形容詞・動詞", "hi": "गंदा / मैला / अशुद्ध / गंदा करना", "en": "dirty", "pron": "[ डर्टी ]", "links": ["विलोम: clean (साफ़ / स्वच्छ)", "[ dirty करना ] ＝ [ गंदा करना ]", "[ wash dirty dishes ] ＝ [ गंदे बर्तन धोना ]"], "ja": "(汚れた、不潔な；〜を汚す)", "streak": 0, "graduated": false}, {"no": 287, "pos": "形容詞", "hi": "चतुर / बुद्धिमान / सुसज्जित / चुस्त", "en": "smart", "pron": "[ स्मार्ट ]", "links": ["[ a smart shopper ] ＝ [ एक समझदार खरीदार ]", "ध्यान दें: 「細身の」は slim / slender (smart は賢い・身なりがきちんとした)"], "ja": "(①利口な、賢い ②（身なりの）きちんとした)", "streak": 0, "graduated": false}, {"no": 288, "pos": "形容詞", "hi": "शाही / राजसी / राजकीय", "en": "royal", "pron": "[ रॉयल ]", "links": ["[ the royal family ] ＝ [ शाही परिवार (m) ]"], "ja": "(国王［女王］の、王室の)", "streak": 0, "graduated": false}, {"no": 289, "pos": "形容詞", "hi": "पागल / दीवाना / जुनूनी", "en": "crazy", "pron": "[ क्रेज़ी ]", "links": ["[ be crazy about A ] ＝ [ A का दीवाना होना / A में जुनूनी होना ]", "[ He must be crazy to V. ] ＝ [ V करने के लिए वह ज़रूर पागल होगा ]"], "ja": "(①〈人・物事が〉狂っている ②（be crazy about A）Aに夢中だ)", "streak": 0, "graduated": false}, {"no": 290, "pos": "形容詞", "hi": "अनुपस्थित / ग़ैरहाज़िर", "en": "absent", "pron": "[ ऐब्सन्ट ]", "links": ["[ be absent from A ] ＝ [ A से अनुपस्थित / ग़ैरहाज़िर होना ]", "संज्ञा: absence (अनुपस्थिति f / ग़ैरहाज़िरी f)"], "ja": "(（その場に）いない、欠席している)", "streak": 0, "graduated": false}, {"no": 291, "pos": "形容詞", "hi": "सौम्य / विनम्र / कोमल / हल्का", "en": "gentle", "pron": "[ जेन्टल ]", "links": ["[ speak in a gentle voice ] ＝ [ सौम्य / कोमल आवाज़ (f) में बात करना ]", "क्रियाविशेषण: gently (सौम्यता से / धीरे से)"], "ja": "(〈性格が〉やさしい、おだやかな)", "streak": 0, "graduated": false}, {"no": 292, "pos": "形容詞", "hi": "स्वादिष्ट / ज़ायकेदार / लज़ीज़", "en": "delicious", "pron": "[ डिलिशस ]", "links": ["[ delicious Indian food ] ＝ [ स्वादिष्ट भारतीय खाना (m) ] (= good, tasty)"], "ja": "(おいしい)", "streak": 0, "graduated": false}, {"no": 293, "pos": "形容詞", "hi": "पतला / दुबला / बारीक", "en": "thin", "pron": "[ थिन ]", "links": ["विलोम: thick (मोटा / घना)", "[ walk on thin ice ] ＝ [ पतली बर्फ़ (f) पर चलना ]"], "ja": "(①薄い；細い ②やせた)", "streak": 0, "graduated": false}, {"no": 294, "pos": "形容詞", "hi": "सुरुचिपूर्ण / भव्य / शालीन / संक्षिप्त एवं सटीक", "en": "elegant", "pron": "[ एलिगन्ट ]", "links": ["[ elegant design ] ＝ [ सुरुचिपूर्ण डिज़ाइन (m) ]", "संज्ञा: elegance (शालीनता f / भव्यता f)"], "ja": "(優雅な、上品な；（理路整然として）簡潔な)", "streak": 0, "graduated": false}, {"no": 295, "pos": "形容詞", "hi": "चिकना / समतल / सुगम / निर्बाध", "en": "smooth", "pron": "[ स्मूद ]", "links": ["[ smooth plastic ] ＝ [ चिकना प्लास्टिक (m) ]", "क्रियाविशेषण: smoothly (सुगम रूप से / बिना रुकावट के)"], "ja": "(なめらかな、すべすべした；〈運動などが〉円滑な、順調な)", "streak": 0, "graduated": false}, {"no": 296, "pos": "形容詞", "hi": "अकेला / एकाकी / सूना", "en": "lonely", "pron": "[ लोनली ]", "links": ["[ feel lonely without you ] ＝ [ तुम्हारे बिना अकेलापन (m) महसूस करना ]", "संबंधित: lone (अकेला / एकमात्र)"], "ja": "(孤独な、さびしい、ひとりぼっちの)", "streak": 0, "graduated": false}, {"no": 297, "pos": "形容詞・動詞", "hi": "स्पष्ट / साफ़ / पारदर्शी / साफ़ करना", "en": "clear", "pron": "[ क्लियर ]", "links": ["[ It is clear that ~ ] ＝ [ यह स्पष्ट है कि ~ ]", "[ clear करना ] ＝ [ साफ़ करना / हटाना ]", "क्रियाविशेषण: clearly (स्पष्ट रूप से)"], "ja": "(①明らかな；はっきりした ②透明な ③晴れた；〈場所〉をきれいにする)", "streak": 0, "graduated": false}, {"no": 298, "pos": "形容詞", "hi": "व्यक्तिगत / निजी", "en": "personal", "pron": "[ पर्सनल ]", "links": ["[ personal interest ] ＝ [ व्यक्तिगत रुचि (f) ]", "[ personal information ] ＝ [ व्यक्तिगत जानकारी (f) ]", "संज्ञा: personality (व्यक्तित्व m / प्रसिद्ध व्यक्ति m)"], "ja": "(個人の、個人的な)", "streak": 0, "graduated": false}, {"no": 299, "pos": "形容詞", "hi": "प्यारा / सुंदर / सुहावना", "en": "lovely", "pron": "[ लवली ]", "links": ["[ my lovely daughter ] ＝ [ मेरी प्यारी बेटी (f) ]", "ध्यान दें: -ly で終わるが形容詞（男性には handsome などを使う）"], "ja": "(美しい、かわいい；すてきな、〈天気が〉よい)", "streak": 0, "graduated": false}, {"no": 300, "pos": "形容詞", "hi": "अंधा / नेत्रहीन / अनजान (+ to)", "en": "blind", "pron": "[ ब्लाइंड ]", "links": ["[ the blind ] ＝ [ नेत्रहीन लोग ]", "[ be blind to A ] ＝ [ A के प्रति अनजान / बेख़बर होना ]", "संबंधित: color(-)blind (वर्णांध)"], "ja": "(目の不自由な、盲目の、目が見えない；（+to A）Aに気づかない)", "streak": 0, "graduated": false}, {"no": 301, "pos": "形容詞", "hi": "सक्रिय / फुर्तीला / क्रियाशील", "en": "active", "pron": "[ ऐक्टिव ]", "links": ["विलोम: passive (निष्क्रिय)", "[ play an active part ] ＝ [ सक्रिय भूमिका (f) निभाना ]", "संज्ञा: activity (गतिविधि f), activist (कार्यकर्ता m/f)"], "ja": "(活動的な、積極的な)", "streak": 0, "graduated": false}, {"no": 302, "pos": "形容詞", "hi": "बुद्धिमान / मेधावी / समझदार", "en": "intelligent", "pron": "[ इन्टेलिजन्ट ]", "links": ["[ intelligent life ] ＝ [ बुद्धिमान जीवन (m) ]", "संज्ञा: intelligence (बुद्धिमत्ता f / बुद्धि f)"], "ja": "(知的な、知能が高い)", "streak": 0, "graduated": false}, {"no": 303, "pos": "形容詞・名詞", "hi": "गोल / वृत्ताकार / चक्कर (m) / चारों ओर", "en": "round", "pron": "[ राउंड ]", "links": ["[ a round table ] ＝ [ एक गोल मेज़ (f) ]", "संबंधित: round(-)trip (आने-जाने की यात्रा f / a round-trip ticket)"], "ja": "(丸い、円形の；一周の；円；一周；（〜の）周りに)", "streak": 0, "graduated": false}, {"no": 304, "pos": "形容詞", "hi": "चौड़ा / विस्तृत / व्यापक", "en": "broad", "pron": "[ ब्रॉड ]", "links": ["विलोम: narrow (सँकरा)", "[ a broad street ] ＝ [ एक चौड़ी सड़क (f) ]", "संज्ञा/क्रिया: breadth (चौड़ाई f), broaden (चौड़ा करना / विस्तृत करना)"], "ja": "(幅の広い、広範囲の、意味の広い)", "streak": 0, "graduated": false}, {"no": 305, "pos": "形容詞・副詞", "hi": "बाहरी / बाहर / के बाहर / बाहरी हिस्सा (m)", "en": "outside", "pron": "[ आउटसाइड ]", "links": ["विलोम: inside (भीतरी / अंदर)", "[ from the outside world ] ＝ [ बाहरी दुनिया (f) से ]", "[ play outside ] ＝ [ बाहर खेलना ] / [ outside the classroom ] ＝ [ कक्षा के बाहर ]"], "ja": "(外の；外に［へ］；〜の外に［へ］；外側、外部)", "streak": 0, "graduated": false}, {"no": 306, "pos": "副詞", "hi": "वास्तव में / दरअसल / असल में", "en": "actually", "pron": "[ ऐक्चुअली ]", "links": ["[ He looks happy, but actually he is sad. ] ＝ [ वह ख़ुश दिखता है, लेकिन असल में वह दुखी है ]", "विशेषण: actual (वास्तविक / असली)"], "ja": "(①実は、（ところが）実際は ②実際に)", "streak": 0, "graduated": false}, {"no": 307, "pos": "副詞", "hi": "बल्कि / की अपेक्षा / काफ़ी / इसके बजाय", "en": "rather", "pron": "[ रादर ]", "links": ["[ A rather than B ] ＝ [ B के बजाय A ]", "[ would rather V ] ＝ [ V करना अधिक पसंद करना ]", "[ a rather high position ] ＝ [ काफ़ी ऊँचा पद (m) ]"], "ja": "(①（A rather than B）BよりもむしろA ②かなり ③いやむしろ)", "streak": 0, "graduated": false}, {"no": 308, "pos": "副詞", "hi": "लगभग / क़रीब-क़रीब / बाल-बाल", "en": "almost", "pron": "[ ऑलमोस्ट ]", "links": ["[ almost every day ] ＝ [ लगभग हर दिन ] (= nearly)", "[ Oh, I almost forgot. ] ＝ [ अरे, मैं लगभग भूल ही गया था ]", "ध्यान दें: 名詞に直接つけない (Almost all Japanese / Most Japanese が正しい)"], "ja": "(①ほとんど ②もう少しで、あやうく（…しかける）)", "streak": 0, "graduated": false}, {"no": 309, "pos": "副詞", "hi": "बिल्कुल / पूरी तरह / काफ़ी / बहुत", "en": "quite", "pron": "[ क्वाइट ]", "links": ["[ be quite different ] ＝ [ बिल्कुल अलग होना ]", "[ not quite ] ＝ [ पूरी तरह से नहीं ] (I'm not quite sure.)", "[ quite a few ] ＝ [ बहुत सारे / काफ़ी ] (= many)"], "ja": "(①まったく、完全に ②非常に、とても ③かなり、まあまあ)", "streak": 0, "graduated": false}, {"no": 310, "pos": "副詞・接続詞", "hi": "अभी तक / अब तक / फिर भी / तथापि", "en": "yet", "pron": "[ येट ]", "links": ["[ She hasn't arrived yet. ] ＝ [ वह अभी तक नहीं पहुँची है ]", "[ and yet ] ＝ [ फिर भी / लेकिन ] (= but)", "[ have yet to V ] ＝ [ अभी तक V नहीं किया है ] / [ as yet ] ＝ [ अब तक ]"], "ja": "(①（否定語で）まだ ②（疑問文で）もう、すでに；けれども、しかし)", "streak": 0, "graduated": false}, {"no": 311, "pos": "副詞", "hi": "शायद / कदाचित / संभवतः", "en": "perhaps", "pron": "[ परहैप्स ]", "links": ["[ Perhaps it's true. ] ＝ [ शायद यह सच है ]", "確信度: no doubt > probably > maybe; perhaps > possibly"], "ja": "(ことによると、ひょっとしたら)", "streak": 0, "graduated": false}, {"no": 312, "pos": "副詞", "hi": "विशेष रूप से / ख़ासकर / ख़ास तौर पर", "en": "especially", "pron": "[ इस्पेशली ]", "links": ["[ especially in summer ] ＝ [ ख़ासकर गर्मियों में ] (= particularly)"], "ja": "(特に、とりわけ)", "streak": 0, "graduated": false}, {"no": 313, "pos": "副詞", "hi": "केवल / महज़ / बिल्कुल / सरलता से", "en": "simply", "pron": "[ सिम्पली ]", "links": ["[ simply because ~ ] ＝ [ केवल इसलिए क्योंकि ~ ] (= only)", "[ I simply cannot believe it. ] ＝ [ मैं बिल्कुल भी इस पर विश्वास नहीं कर सकता ]", "विशेषण: simple (सरल / आसान)"], "ja": "(①単に、ただ ②とても、まったく；（否定語の前で）どうしても ③簡単に)", "streak": 0, "graduated": false}, {"no": 314, "pos": "副詞", "hi": "इसके बजाय / के स्थान पर", "en": "instead", "pron": "[ इन्स्टेड ]", "links": ["[ instead of A ] ＝ [ A के बजाय / A के स्थान पर ]", "[ use robots instead of people ] ＝ [ लोगों के बजाय रोबोट का उपयोग करना ]"], "ja": "(代わりに)", "streak": 0, "graduated": false}, {"no": 315, "pos": "接続詞・副詞", "hi": "दोनों में से एक / या तो... या / भी नहीं (नकारात्मक)", "en": "either", "pron": "[ ईदर / आइदर ]", "links": ["[ either A or B ] ＝ [ या तो A या B ] (動詞は B に合わせる)", "[ I can't swim, and I can't either. ] ＝ [ मैं तैर नहीं सकता, और मैं भी नहीं तैर सकता ]"], "ja": "(①（+A or B）AかBのどちらか ②（否定文の後で）〜もまた…ない)", "streak": 0, "graduated": false}, {"no": 316, "pos": "副詞", "hi": "आख़िरकार / अंततः / अंत में", "en": "finally", "pron": "[ फ़ाइनली ]", "links": ["[ He finally found a job. ] ＝ [ उसे आख़िरकार नौकरी (f) मिल गई ]", "विशेषण: final (अंतिम / आख़िरी)"], "ja": "(①やっと、ついに ②最後に)", "streak": 0, "graduated": false}, {"no": 317, "pos": "副詞", "hi": "वास्तव में / सचमुच / निःसंदेह", "en": "indeed", "pron": "[ इन्डीड ]", "links": ["[ It is strange indeed. ] ＝ [ यह सचमुच अजीब है ] (= really, certainly)", "[ very nice indeed ] ＝ [ वास्तव में बहुत अच्छा ]"], "ja": "(実に、確かに、まったく)", "streak": 0, "graduated": false}, {"no": 318, "pos": "副詞", "hi": "अन्य / और / कोई दूसरा", "en": "else", "pron": "[ एल्स ]", "links": ["[ Ask someone else. ] ＝ [ किसी और से पूछो ]", "ध्यान दें: something, someone, anything, anyone などの後ろに置く"], "ja": "(他に、他の)", "streak": 0, "graduated": false}, {"no": 319, "pos": "接続詞・副詞", "hi": "दोनों में से कोई नहीं / न तो... न / भी नहीं", "en": "neither", "pron": "[ नीदर / नाइदर ]", "links": ["[ neither A nor B ] ＝ [ न तो A न B ]", "[ \"I don't smoke.\" \"Neither do I.\" ] ＝ [ \"मैं धूम्रपान नहीं करता।\" \"मैं भी नहीं।\" ]"], "ja": "(①（+A nor B）AもBも（…し）ない ②…もまた（…し）ない)", "streak": 0, "graduated": false}, {"no": 320, "pos": "副詞", "hi": "आगे की ओर / भविष्य की ओर", "en": "forward", "pron": "[ फ़ॉरवर्ड ]", "links": ["[ move forward ] ＝ [ आगे बढ़ना ]", "[ look forward to Ving [A] ] ＝ [ V करने / A की उत्सुकता से प्रतीक्षा (f) करना ] (※to は前置詞なので後ろは Ving)"], "ja": "(前へ、未来へ)", "streak": 0, "graduated": false}, {"no": 321, "pos": "副詞", "hi": "अत्यधिक / बहुत अधिक / उच्च स्तर पर", "en": "highly", "pron": "[ हाइली ]", "links": ["[ a highly developed society ] ＝ [ एक अत्यधिक विकसित समाज (m) ]", "ध्यान दें: 具体的な高さには high を使う (The bird flies high.)"], "ja": "(高度に、非常に)", "streak": 0, "graduated": false}, {"no": 322, "pos": "副詞", "hi": "विदेश / विदेश में / विदेश को", "en": "abroad", "pron": "[ अब्रॉड ]", "links": ["[ go abroad ] ＝ [ विदेश जाना ] / [ study abroad ] ＝ [ विदेश में पढ़ाई करना ]", "ध्यान दें: to, in, at などの前置詞は不要 (He traveled abroad. / from abroad は可)"], "ja": "(外国へ［に、で］)", "streak": 0, "graduated": false}, {"no": 323, "pos": "副詞・形容詞", "hi": "सीधा / सीधे / बिना रुके / स्पष्ट रूप से", "en": "straight", "pron": "[ स्ट्रेट ]", "links": ["[ go straight to the room ] ＝ [ सीधे कमरे में जाना ]", "[ look straight ahead ] ＝ [ सीधे आगे देखना ]"], "ja": "(まっすぐ、一直線に；正直に；まっすぐな)", "streak": 0, "graduated": false}, {"no": 324, "pos": "副詞", "hi": "आगे / सामने / पहले से", "en": "ahead", "pron": "[ अहेड ]", "links": ["[ Go ahead. ] ＝ [ आगे बढ़िए / बेझिझक कीजिए ]", "[ ahead of A ] ＝ [ A से आगे / A से पहले ]"], "ja": "(前へ、進んで)", "streak": 0, "graduated": false}, {"no": 325, "pos": "副詞", "hi": "अलग / दूर / के अतिरिक्त", "en": "apart", "pron": "[ अपार्ट ]", "links": ["[ live apart from my parents ] ＝ [ अपने माता-पिता से अलग रहना ]", "[ apart from A ] ＝ [ A से अलग / A के अलावा ]", "[ set A apart (from B) ] ＝ [ A को (B से) अलग करना / विशिष्ट बनाना ]"], "ja": "(離れて、別に)", "streak": 0, "graduated": false}, {"no": 326, "pos": "副詞", "hi": "स्वाभाविक रूप से / बेशक / जन्म से", "en": "naturally", "pron": "[ नैचुरली ]", "links": ["[ \"Did you win?\" \"Naturally.\" ] ＝ [ \"क्या तुम जीते?\" \"बेशक / स्वाभाविक है।\" ]", "[ Are we naturally good or bad? ] ＝ [ क्या हम जन्म से अच्छे या बुरे होते हैं? ]"], "ja": "(①当然、もちろん ②生まれつき ③自然に)", "streak": 0, "graduated": false}, {"no": 327, "pos": "副詞", "hi": "दुर्भाग्य से / अफ़सोस की बात है कि", "en": "unfortunately", "pron": "[ अनफ़ॉर्चुनेटली ]", "links": ["[ Unfortunately, he didn't come. ] ＝ [ दुर्भाग्य से वह नहीं आया ]", "विलोम: fortunately (सौभाग्य से) / विशेषण: fortunate, unfortunate"], "ja": "(あいにく、残念ながら、不運にも)", "streak": 0, "graduated": false}, {"no": 328, "pos": "副詞", "hi": "काफ़ी / ठीक-ठाक / निष्पक्ष रूप से", "en": "fairly", "pron": "[ फ़ेयरली ]", "links": ["[ speak Japanese fairly well ] ＝ [ काफ़ी अच्छी जापानी बोलना ] (= rather)", "ध्यान दें: 主に肯定的な評価に使う"], "ja": "(かなり)", "streak": 0, "graduated": false}, {"no": 329, "pos": "副詞", "hi": "बुरी तरह से / बहुत अधिक / ख़राब ढंग से", "en": "badly", "pron": "[ बैडली ]", "links": ["[ His image was badly damaged. ] ＝ [ उसकी छवि (f) को बुरी तरह नुकसान पहुँचा ]", "[ I need money badly. ] ＝ [ मुझे पैसों की बहुत ज़्यादा ज़रूरत (f) है ]"], "ja": "(①ひどく ②へたに、まずく ③とても、すごく)", "streak": 0, "graduated": false}, {"no": 330, "pos": "副詞", "hi": "आगे / सामने / बाहर की ओर", "en": "forth", "pron": "[ फ़ॉर्थ ]", "links": ["[ move back and forth ] ＝ [ आगे-पीछे हिलना / आना-जाना ]", "[ and so forth ] ＝ [ इत्यादि / वग़ैरह ] (= and so on)"], "ja": "(前へ)", "streak": 0, "graduated": false}, {"no": 331, "pos": "副詞・名詞", "hi": "शहर के मुख्य बाज़ार (m) में / शहर के केंद्र (m) में", "en": "downtown", "pron": "[ डाउनटाउन ]", "links": ["[ go downtown ] ＝ [ शहर के मुख्य केंद्र में जाना ] (※go to downtown は不可)", "संज्ञा: downtown Tokyo (टोक्यो का मुख्य केंद्र / व्यावसायिक क्षेत्र m)"], "ja": "(町の中心へ、繁華街へ；中心街)", "streak": 0, "graduated": false}, {"no": 332, "pos": "副詞・形容詞", "hi": "बाद में / फिर / देर से", "en": "later", "pron": "[ लेटर ]", "links": ["[ See you later. ] ＝ [ बाद में मिलते हैं ] / [ later on ] ＝ [ कुछ समय बाद ]", "[ no later than A ] ＝ [ A से पहले / अधिक से अधिक A तक ] / [ sooner or later ] ＝ [ देर-सवेर ]", "ध्यान दें: 「(今から)3年後に」は in three years (three years later は過去基準)"], "ja": "(後で、後ほど；もっと遅い)", "streak": 0, "graduated": false}, {"no": 333, "pos": "副詞・形容詞", "hi": "ऊपर की मंज़िल (f) पर / सीढ़ियों से ऊपर", "en": "upstairs", "pron": "[ अपस्टेयर्ज़ ]", "links": ["[ go upstairs to the bedroom ] ＝ [ ऊपर की मंज़िल पर बेडरूम में जाना ]", "विलोम: downstairs (नीचे की मंज़िल पर)"], "ja": "(階上へ、2階へ；階上の、2階の)", "streak": 0, "graduated": false}, {"no": 334, "pos": "副詞", "hi": "पहले ही / अब तक / अभी से", "en": "already", "pron": "[ ऑलरेडी ]", "links": ["[ I've already seen the movie. ] ＝ [ मैं यह फ़िल्म (f) पहले ही देख चुका हूँ ]"], "ja": "(すでに、もう)", "streak": 0, "graduated": false}, {"no": 335, "pos": "副詞・形容詞", "hi": "दूर / बहुत अधिक / कहीं ज़्यादा", "en": "far", "pron": "[ फ़ार ]", "links": ["[ (be) far from A ] ＝ [ A से दूर होना / A से कोसों दूर होना ]", "[ as far as I know ] ＝ [ जहाँ तक मुझे पता है ] / [ by far ] ＝ [ कहीं अधिक / सबसे बढ़कर ]", "तुलनात्मक: further / farther"], "ja": "(①遠くに ②はるかに、ずっと；遠い)", "streak": 0, "graduated": false}, {"no": 336, "pos": "副詞", "hi": "खैर / जो भी हो / किसी भी तरह से", "en": "anyway", "pron": "[ एनीवे ]", "links": ["[ Thank you anyway. ] ＝ [ खैर, फिर भी धन्यवाद (m) ]"], "ja": "(とにかく、いずれにしても；それはさておき)", "streak": 0, "graduated": false}, {"no": 337, "pos": "副詞", "hi": "कभी भी / किसी भी समय", "en": "anytime", "pron": "[ एनीटाइम ]", "links": ["[ You can call me anytime. ] ＝ [ तुम मुझे कभी भी फ़ोन कर सकते हो ]", "[ anytime S V ] ＝ [ जब भी S, V करे ] (Come and see me anytime you want to.)"], "ja": "(①いつでも ②いつでもどうぞ)", "streak": 0, "graduated": false}, {"no": 338, "pos": "副詞", "hi": "कहीं भी / किसी भी जगह (f)", "en": "anywhere", "pron": "[ एनीव्हेयर ]", "links": ["[ You can go anywhere. ] ＝ [ तुम कहीं भी जा सकते हो ]", "[ anywhere S V ] ＝ [ जहाँ भी S, V करे ]", "संबंधित: somewhere (कहीं / किसी जगह पर)"], "ja": "(どこでも、どこにも)", "streak": 0, "graduated": false}, {"no": 339, "pos": "副詞", "hi": "भी / इसके अलावा / साथ ही", "en": "also", "pron": "[ ऑल्सो ]", "links": ["[ Bill also met Tracy. ] ＝ [ बिल भी ट्रेसी से मिला ]"], "ja": "(〜もまた)", "streak": 0, "graduated": false}, {"no": 340, "pos": "副詞・形容詞", "hi": "बायाँ / बाईं ओर (f)", "en": "left", "pron": "[ लेफ़्ट ]", "links": ["[ turn left at the corner ] ＝ [ कोने से बाईं ओर मुड़ना ]", "विलोम: right (दायाँ / दाईं ओर / सही / अधिकार m)", "ध्यान दें: leave (छोड़ना / जाना) का past/p.p. भी left है"], "ja": "(左へ、左の方に；左の；左)", "streak": 0, "graduated": false}, {"no": 341, "pos": "代名詞・形容詞", "hi": "दोनों", "en": "both", "pron": "[ बोथ ]", "links": ["[ both A and B ] ＝ [ A और B दोनों ] (both the husband and wife ＝ पति और पत्नी दोनों)"], "ja": "(両方とも；両方の；両方)", "streak": 0, "graduated": false}, {"no": 342, "pos": "副詞", "hi": "कभी / अब तक / कभी भी", "en": "ever", "pron": "[ एवर ]", "links": ["[ Have you ever been to Italy? ] ＝ [ क्या तुम कभी इटली गए हो? ]"], "ja": "(（完了形の疑問文で）今までに、かつて；（否定文で）一度も)", "streak": 0, "graduated": false}, {"no": 343, "pos": "副詞", "hi": "हर जगह (f) / सर्वत्र", "en": "everywhere", "pron": "[ एवरीव्हेयर ]", "links": ["[ everywhere in the world ] ＝ [ दुनिया में हर जगह ]", "[ everywhere S V ] ＝ [ जहाँ कहीं भी S, V करे ]"], "ja": "(いたるところで、どこでも、そこらじゅうに)", "streak": 0, "graduated": false}, {"no": 344, "pos": "副詞", "hi": "आधे रास्ते (m) में / बीच में", "en": "halfway", "pron": "[ हाफ़वे ]", "links": ["[ halfway through the movie ] ＝ [ फ़िल्म के आधे रास्ते / बीच में ]"], "ja": "(中ほどで、中間で、途中で)", "streak": 0, "graduated": false}, {"no": 345, "pos": "前置詞", "hi": "की ओर / की तरफ़ / के प्रति / लगभग", "en": "toward", "pron": "[ टुवर्ड ]", "links": ["[ It's moving toward him. ] ＝ [ वह उसकी तरफ़ बढ़ रहा है ] (〈英〉towards)", "[ toward noon ] ＝ [ दोपहर के आसपास ]", "ध्यान दें: to は到着を含意するが、toward は方向のみ (walked toward the hotel)"], "ja": "(①〜の方に、〜に向かって ②〜ごろ ③〜に対する)", "streak": 0, "graduated": false}, {"no": 346, "pos": "前置詞", "hi": "के बिना / बग़ैर", "en": "without", "pron": "[ विदाउट ]", "links": ["[ live without a car ] ＝ [ कार के बिना रहना ]", "[ without Ving ] ＝ [ V किए बिना ]"], "ja": "(〜なしで、〜を持たずに；〜がなければ)", "streak": 0, "graduated": false}, {"no": 347, "pos": "前置詞", "hi": "के दौरान", "en": "during", "pron": "[ ड्यूरिंग ]", "links": ["[ during the war ] ＝ [ युद्ध (m) के दौरान ]", "ध्यान दें: 前置詞なので後ろに S+V や Ving は不可 (during my stay / while I stayed)"], "ja": "(①〈特定の期間〉の間ずっと ②〈特定期間〉の間のある時に)", "streak": 0, "graduated": false}, {"no": 348, "pos": "接続詞・名詞", "hi": "जबकि / के दौरान / जिस समय", "en": "while", "pron": "[ व्हाइल ]", "links": ["[ Would you stay here while I'm away? ] ＝ [ जब तक मैं बाहर हूँ, क्या तुम यहाँ रुकोगे? ]", "संज्ञा (समय m): [ after a while ] (कुछ देर बाद), [ for a while ] (थोड़ी देर के लिए), [ once in a while ] (कभी-कभार)"], "ja": "(①〜している間に、〜しながら ②〜なのに ③だが一方で)", "streak": 0, "graduated": false}, {"no": 349, "pos": "接続詞・副詞", "hi": "हालाँकि / यद्यपि / फिर भी", "en": "though", "pron": "[ दो ]", "links": ["[ Though it was late, I called him. ] ＝ [ हालाँकि देर हो चुकी थी, मैंने उसे फ़ोन किया ]", "[ even though ~ ] ＝ [ भले ही ~ (事実) ] / [ as though ~ ] ＝ [ मानो कि ~ ] (= as if)"], "ja": "(〜（である）けれども、にもかかわらず；けれども)", "streak": 0, "graduated": false}, {"no": 350, "pos": "接続詞", "hi": "हालाँकि / यद्यपि", "en": "although", "pron": "[ ऑल्दो ]", "links": ["[ Although it was raining, I went out. ] ＝ [ हालाँकि बारिश हो रही थी, मैं बाहर गया ] (= though)", "ध्यान दें: though よりやや硬い（even although は不可）"], "ja": "(〜（である）けれども、〜だが)", "streak": 0, "graduated": false}, {"no": 10801, "pos": "名詞", "hi": "लेखाकार (m/f) / मुनीम (m)", "en": "accountant", "pron": "[ अकाउन्टन्ट ]", "links": ["संबंधित: account (खाता m / हिसाब m)"], "ja": "(会計士；会計係)", "streak": 0, "graduated": false}, {"no": 10802, "pos": "名詞", "hi": "परिचारक (m) / सहायक (m/f)", "en": "attendant", "pron": "[ अटेन्डन्ट ]", "links": ["[ flight attendant ] ＝ [ विमान परिचारिका (f) / परिचारक (m) ]"], "ja": "(接客係、案内係、世話人)", "streak": 0, "graduated": false}, {"no": 10803, "pos": "名詞", "hi": "नाई (m) / हज्जाम (m)", "en": "barber", "pron": "[ बार्बर ]", "links": ["संज्ञा: barber shop (नाई की दुकान f)"], "ja": "(理髪師)", "streak": 0, "graduated": false}, {"no": 10804, "pos": "名詞", "hi": "कसाई (m)", "en": "butcher", "pron": "[ बुचर ]", "links": ["संज्ञा: butcher's (कसाई की दुकान f)"], "ja": "(肉屋（の主人）)", "streak": 0, "graduated": false}, {"no": 10805, "pos": "名詞", "hi": "बढ़ई (m)", "en": "carpenter", "pron": "[ कार्पेन्टर ]", "links": ["संज्ञा: carpentry (बढ़ईगीरी f)"], "ja": "(大工)", "streak": 0, "graduated": false}, {"no": 10806, "pos": "名詞", "hi": "ख़ज़ांची (m/f) / कैशियर (m/f)", "en": "cashier", "pron": "[ कैशियर ]", "links": ["संबंधित: cash (नक़द m)"], "ja": "(レジ係)", "streak": 0, "graduated": false}, {"no": 10807, "pos": "名詞", "hi": "अध्यक्ष (m/f) / सभापति (m/f)", "en": "chairman", "pron": "[ चेयरमैन ]", "links": ["ध्यान दें: 最近は男女問わず chairperson を用いる"], "ja": "(議長)", "streak": 0, "graduated": false}, {"no": 10808, "pos": "名詞", "hi": "दंत चिकित्सक (m/f)", "en": "dentist", "pron": "[ डेन्टिस्ट ]", "links": ["विशेषण: dental (दाँतों का)"], "ja": "(歯科医)", "streak": 0, "graduated": false}, {"no": 10809, "pos": "名詞", "hi": "निर्देशक (m) / संचालक (m)", "en": "director", "pron": "[ डायरेक्टर ]", "links": ["क्रिया: direct ([ direct करना ] ＝ निर्देशन करना)"], "ja": "(管理者；重役；映画監督、演出家)", "streak": 0, "graduated": false}, {"no": 10810, "pos": "名詞", "hi": "विशेषज्ञ (m/f) / माहिर", "en": "expert", "pron": "[ एक्सपर्ट ]", "links": ["[ an expert in [on, at] A ] ＝ [ A का विशेषज्ञ ]"], "ja": "(専門家)", "streak": 0, "graduated": false}, {"no": 10811, "pos": "名詞", "hi": "मछुआरा (m)", "en": "fisherman", "pron": "[ फ़िशरमैन ]", "links": ["संज्ञा: fishing (मछली पकड़ना m)"], "ja": "(漁師；漁船)", "streak": 0, "graduated": false}, {"no": 10812, "pos": "名詞", "hi": "किराना व्यापारी (m) / पंसारी (m)", "en": "grocer", "pron": "[ ग्रोसर ]", "links": ["संज्ञा: grocery (किराने का सामान m / दुकान f)"], "ja": "(食料雑貨商)", "streak": 0, "graduated": false}, {"no": 10813, "pos": "名詞", "hi": "गृहिणी (f)", "en": "housewife", "pron": "[ हाउसवाइफ़ ]", "links": ["複数形: housewives"], "ja": "(主婦)", "streak": 0, "graduated": false}, {"no": 10814, "pos": "名詞", "hi": "राष्ट्रपति (m/f) / अध्यक्ष (m/f)", "en": "president", "pron": "[ प्रेज़िडेन्ट ]", "links": ["संज्ञा: presidency (राष्ट्रपति पद m / अध्यक्षता f)"], "ja": "(大統領、社長、会長、その他一般に組織の長)", "streak": 0, "graduated": false}, {"no": 10815, "pos": "名詞", "hi": "प्राध्यापक (m/f) / प्रोफ़ेसर (m/f)", "en": "professor", "pron": "[ प्रोफ़ेसर ]", "links": ["संबंधित: profession (पेशा m / व्यवसाय m)"], "ja": "(教授)", "streak": 0, "graduated": false}, {"no": 10816, "pos": "名詞", "hi": "सैनिक (m) / सिपाही (m)", "en": "soldier", "pron": "[ सोल्जर ]", "links": ["संबंधित: army (सेना f)"], "ja": "(兵士)", "streak": 0, "graduated": false}, {"no": 10817, "pos": "名詞", "hi": "मालिक (m) / बॉस (m/f)", "en": "boss", "pron": "[ बॉस ]", "links": ["क्रिया: boss around (हुक्म चलाना)"], "ja": "(上司)", "streak": 0, "graduated": false}, {"no": 10818, "pos": "名詞", "hi": "सहकर्मी (m/f)", "en": "coworker", "pron": "[ कोवर्कर ]", "links": ["समानार्थी: colleague (सहकर्मी m/f)"], "ja": "(同僚)", "streak": 0, "graduated": false}, {"no": 10819, "pos": "名詞", "hi": "पापा (m) / पिताजी (m)", "en": "dad", "pron": "[ डैड ]", "links": ["ध्यान दें: father の口語表現"], "ja": "(とうさん)", "streak": 0, "graduated": false}, {"no": 10820, "pos": "名詞", "hi": "पोता (m) / पोती (f) / नाती (m) / नातिन (f)", "en": "grandchild", "pron": "[ ग्रैन्डचाइल्ड ]", "links": ["複数形: grandchildren"], "ja": "(孫)", "streak": 0, "graduated": false}, {"no": 10821, "pos": "名詞", "hi": "दादा-दादी (m/f) / नाना-नानी (m/f)", "en": "grandparents", "pron": "[ ग्रैन्डपेरेन्ट्स ]", "links": ["単数: grandfather / grandmother"], "ja": "(祖父母)", "streak": 0, "graduated": false}, {"no": 10822, "pos": "名詞", "hi": "रिश्तेदारी (f) / नातेदारी (f)", "en": "kinship", "pron": "[ किनशिप ]", "links": ["संबंधित: kin (रिश्तेदार / सगे-संबंधी)"], "ja": "(親類関係)", "streak": 0, "graduated": false}, {"no": 10823, "pos": "名詞", "hi": "महाराज (m) / महारानी (f)", "en": "Majesty", "pron": "[ मैजेस्टी ]", "links": ["[ Your / His / Her Majesty ] ＝ [ महाराज / महारानी ]"], "ja": "(陛下（国王とその妃）)", "streak": 0, "graduated": false}, {"no": 10824, "pos": "形容詞", "hi": "वैवाहिक / शादीशुदा", "en": "marital", "pron": "[ मैरिटल ]", "links": ["[ marital status ] ＝ [ वैवाहिक स्थिति (f) ]"], "ja": "(夫婦の、結婚の)", "streak": 0, "graduated": false}, {"no": 10825, "pos": "名詞", "hi": "मम्मी (f) / माँ (f)", "en": "mom", "pron": "[ मॉम ]", "links": ["ध्यान दें: mother の口語表現（〈英〉mum）"], "ja": "(かあさん)", "streak": 0, "graduated": false}, {"no": 10826, "pos": "名詞", "hi": "श्रीमान (m) / महोदय (m) / सर (m)", "en": "sir", "pron": "[ सर ]", "links": ["ध्यान दें: 男性への敬称・呼びかけ"], "ja": "(お客様（男性への呼びかけ）)", "streak": 0, "graduated": false}, {"no": 10827, "pos": "名詞", "hi": "जीवनसाथी (m/f) / पति या पत्नी", "en": "spouse", "pron": "[ स्पाउस ]", "links": ["संबंधित: husband (पति m), wife (पत्नी f)"], "ja": "(配偶者)", "streak": 0, "graduated": false}];
+
+    const STORAGE_KEY = 'hindi_english_flashcards_stage1_complete_v1';
+    let cards = [];
+    let currentQueue = [];
+    let isFlipped = false;
+    let listFilter = 'all';
+    let timerAnimFrame = null;
+    let timerStart = 0;
+
+    // Detect iframe embedding (such as Google Sites)
+    try {
+      if (window.self !== window.top) {
+        document.getElementById('embedWarning').style.display = 'block';
+      }
+    } catch (e) {
+      document.getElementById('embedWarning').style.display = 'block';
+    }
+
+    function loadCards() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            cards = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('localStorage read failed:', e);
+      }
+      cards = JSON.parse(JSON.stringify(INITIAL_CARDS));
+      saveCards();
+    }
+
+    function saveCards() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cards));
+      } catch (e) {
+        console.warn('localStorage write failed:', e);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function updateHeaderStats() {
+      const active = cards.filter(c => !c.graduated).length;
+      const grad = cards.filter(c => c.graduated).length;
+      document.getElementById('activeCount').textContent = active;
+      document.getElementById('gradCount').textContent = grad;
+      document.getElementById('listTotalCount').textContent = cards.length;
+      document.getElementById('gradBoxCount').textContent = grad;
+    }
+
+    function matchesDeckFilter(card, filterVal) {
+      if (card.graduated) return false;
+      if (filterVal === 'all') return true;
+      if (filterVal === '1-80') return card.no >= 1 && card.no <= 80;
+      if (filterVal === '81-145') return card.no >= 81 && card.no <= 145;
+      if (filterVal === '146-232') return card.no >= 146 && card.no <= 232;
+      if (filterVal === '233-305') return card.no >= 233 && card.no <= 305;
+      if (filterVal === '306-350') return card.no >= 306 && card.no <= 350;
+      if (filterVal === 'genre1') return card.no >= 10801 && card.no <= 10899;
+      if (filterVal === 'streak2') return (card.streak || 0) === 2;
+      return true;
+    }
+
+    function rebuildQueue(keepOrder = false) {
+      const filterVal = document.getElementById('deckFilter').value;
+      const filtered = cards.filter(c => matchesDeckFilter(c, filterVal));
+      if (keepOrder && currentQueue.length > 0) {
+        const validNos = new Set(filtered.map(c => c.no));
+        const kept = currentQueue.filter(no => validNos.has(no));
+        const keptSet = new Set(kept);
+        const added = filtered.filter(c => !keptSet.has(c.no)).map(c => c.no);
+        currentQueue = kept.concat(added);
+      } else {
+        currentQueue = filtered.map(c => c.no);
+      }
+      renderCurrentCard();
+    }
+
+    function onDeckChange() {
+      rebuildQueue(false);
+    }
+
+    function shuffleQueue() {
+      for (let i = currentQueue.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [currentQueue[i], currentQueue[j]] = [currentQueue[j], currentQueue[i]];
+      }
+      renderCurrentCard();
+      showToast('🔀 デッキをシャッフルしました（連続記録は保持されています）');
+    }
+
+    function startOneSecondTimer() {
+      cancelAnimationFrame(timerAnimFrame);
+      const fill = document.getElementById('timerFill');
+      fill.style.transform = 'scaleX(1)';
+      timerStart = performance.now();
+      const duration = 1000;
+
+      function tick(now) {
+        if (isFlipped) return;
+        const elapsed = now - timerStart;
+        const ratio = Math.max(0, 1 - elapsed / duration);
+        fill.style.transform = `scaleX(${ratio})`;
+        if (ratio > 0) {
+          timerAnimFrame = requestAnimationFrame(tick);
+        }
+      }
+      timerAnimFrame = requestAnimationFrame(tick);
+    }
+
+    function renderCurrentCard() {
+      updateHeaderStats();
+      const container = document.getElementById('studyCardContainer');
+      const emptyView = document.getElementById('emptyDeckView');
+
+      if (currentQueue.length === 0) {
+        container.classList.add('hidden');
+        emptyView.classList.remove('hidden');
+        return;
+      }
+
+      container.classList.remove('hidden');
+      emptyView.classList.add('hidden');
+
+      const currentNo = currentQueue[0];
+      const card = cards.find(c => c.no === currentNo);
+      if (!card) {
+        currentQueue.shift();
+        renderCurrentCard();
+        return;
+      }
+
+      isFlipped = false;
+      document.getElementById('cardFront').classList.remove('hidden');
+      document.getElementById('cardBack').classList.add('hidden');
+      document.getElementById('frontActions').classList.remove('hidden');
+      document.getElementById('backActions').classList.add('hidden');
+
+      const displayNo = card.no >= 10801 ? `ジャンル①-${card.no - 10800}` : `No. ${card.no}`;
+      document.getElementById('cardNoBadge').textContent = displayNo;
+      document.getElementById('cardPosBadge').textContent = card.pos || '単語';
+
+      const s = card.streak || 0;
+      document.getElementById('dot1').classList.toggle('filled', s >= 1);
+      document.getElementById('dot2').classList.toggle('filled', s >= 2);
+      document.getElementById('dot3').classList.toggle('filled', s >= 3);
+
+      document.getElementById('frontHindi').textContent = card.hi;
+      document.getElementById('backHindiRef').textContent = card.hi;
+      document.getElementById('backEn').textContent = card.en;
+      document.getElementById('backPron').textContent = card.pron || '';
+      document.getElementById('backJa').textContent = card.ja || '';
+
+      const linksEl = document.getElementById('backLinks');
+      linksEl.innerHTML = '';
+      const linkArr = Array.isArray(card.links) ? card.links : (card.links ? [card.links] : []);
+      linkArr.forEach(line => {
+        const div = document.createElement('div');
+        div.className = 'link-item';
+        div.textContent = line;
+        linksEl.appendChild(div);
+      });
+
+      document.getElementById('queueStatus').textContent = `この範囲の残り現役カード: ${currentQueue.length}枚`;
+      startOneSecondTimer();
+    }
+
+    function flipCard() {
+      if (isFlipped || currentQueue.length === 0) return;
+      isFlipped = true;
+      cancelAnimationFrame(timerAnimFrame);
+      document.getElementById('cardFront').classList.add('hidden');
+      document.getElementById('cardBack').classList.remove('hidden');
+      document.getElementById('frontActions').classList.add('hidden');
+      document.getElementById('backActions').classList.remove('hidden');
+    }
+
+    function markResult(success) {
+      if (currentQueue.length === 0) return;
+      const currentNo = currentQueue.shift();
+      const card = cards.find(c => c.no === currentNo);
+      if (!card) return;
+
+      if (success) {
+        card.streak = (card.streak || 0) + 1;
+        if (card.streak >= 3) {
+          card.graduated = true;
+          showToast(`🎓「${card.en}」が3回連続達成で卒業BOXへ移動しました！`);
+        } else {
+          // Insert a few cards later so user practices recall again soon
+          const insertPos = Math.min(currentQueue.length, Math.max(3, Math.floor(currentQueue.length * 0.35)));
+          currentQueue.splice(insertPos, 0, currentNo);
+          showToast(`✅ 連続 ${card.streak}/3 回達成！`);
+        }
+      } else {
+        card.streak = 0;
+        const insertPos = Math.min(currentQueue.length, 4);
+        currentQueue.splice(insertPos, 0, currentNo);
+        showToast(`🔄「${card.en}」の連続記録を0にリセットしました`);
+      }
+
+      saveCards();
+      renderCurrentCard();
+    }
+
+    function speakCurrentWord() {
+      if (currentQueue.length === 0) return;
+      const card = cards.find(c => c.no === currentQueue[0]);
+      if (!card || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(card.en);
+      utter.lang = 'en-US';
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      ['study', 'list', 'graduated', 'manage'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+      });
+      if (tabName === 'study') rebuildQueue(true);
+      if (tabName === 'list') renderDeckList();
+      if (tabName === 'graduated') renderGraduatedList();
+    }
+
+    function setListFilter(val, el) {
+      listFilter = val;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      renderDeckList();
+    }
+
+    function renderDeckList() {
+      const q = (document.getElementById('listSearch').value || '').trim().toLowerCase();
+      const container = document.getElementById('deckListContainer');
+      container.innerHTML = '';
+
+      const filtered = cards.filter(c => {
+        if (listFilter === 'active' && c.graduated) return false;
+        if (listFilter === 'graduated' && !c.graduated) return false;
+        if (listFilter === 'streak2' && (c.graduated || (c.streak || 0) !== 2)) return false;
+        if (!q) return true;
+        return String(c.no).includes(q) ||
+               (c.hi && c.hi.toLowerCase().includes(q)) ||
+               (c.en && c.en.toLowerCase().includes(q)) ||
+               (c.ja && c.ja.toLowerCase().includes(q));
+      });
+
+      filtered.forEach(c => {
+        const row = document.createElement('div');
+        row.className = 'word-row';
+        const displayNo = c.no >= 10801 ? `ジャンル①-${c.no - 10800}` : `No.${c.no}`;
+        const statusText = c.graduated ? '🎓 卒業済' : `連続 ${c.streak || 0}/3`;
+        row.innerHTML = `
+          <div class="word-row-main">
+            <div class="word-row-top">
+              <span class="no-badge">${displayNo}</span>
+              <span class="word-row-en">${escapeHtml(c.en)}</span>
+              <span class="pos-badge">${statusText}</span>
+            </div>
+            <div class="word-row-hi">${escapeHtml(c.hi)}</div>
+            <div class="word-row-ja">${escapeHtml(c.ja || '')}</div>
+          </div>
+          <button class="mini-btn" onclick="toggleGradSingle(${c.no})">${c.graduated ? '現役に戻す' : '卒業にする'}</button>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function renderGraduatedList() {
+      const container = document.getElementById('gradListContainer');
+      container.innerHTML = '';
+      const grads = cards.filter(c => c.graduated);
+      if (grads.length === 0) {
+        container.innerHTML = '<p class="desc" style="text-align:center; padding:24px 0;">まだ卒業BOXに入ったカードはありません。</p>';
+        return;
+      }
+      grads.forEach(c => {
+        const row = document.createElement('div');
+        row.className = 'word-row';
+        const displayNo = c.no >= 10801 ? `ジャンル①-${c.no - 10800}` : `No.${c.no}`;
+        row.innerHTML = `
+          <div class="word-row-main">
+            <div class="word-row-top">
+              <span class="no-badge">${displayNo}</span>
+              <span class="word-row-en">${escapeHtml(c.en)}</span>
+            </div>
+            <div class="word-row-hi">${escapeHtml(c.hi)}</div>
+            <div class="word-row-ja">${escapeHtml(c.ja || '')}</div>
+          </div>
+          <button class="mini-btn" onclick="toggleGradSingle(${c.no})">現役に戻す</button>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function toggleGradSingle(no) {
+      const card = cards.find(c => c.no === no);
+      if (!card) return;
+      card.graduated = !card.graduated;
+      card.streak = card.graduated ? 3 : 0;
+      saveCards();
+      updateHeaderStats();
+      renderDeckList();
+      renderGraduatedList();
+      showToast(card.graduated ? `🎓「${card.en}」を卒業BOXへ移動しました` : `↩️「${card.en}」を現役に戻しました`);
+    }
+
+    function restoreAllGraduated() {
+      cards.forEach(c => {
+        if (c.graduated) {
+          c.graduated = false;
+          c.streak = 0;
+        }
+      });
+      saveCards();
+      updateHeaderStats();
+      renderGraduatedList();
+      showToast('↩️ 卒業BOXのカードをすべて現役に戻しました');
+    }
+
+    function copySampleJson() {
+      const sample = JSON.stringify([{
+        no: 351,
+        pos: "動詞",
+        hi: "सुधारना / बेहतर बनाना",
+        en: "improve",
+        pron: "[ इम्प्रूव ]",
+        links: ["[ improve करना ] ＝ 改善する・向上させる"],
+        ja: "(〜を改善する、向上する)"
+      }], null, 2);
+      navigator.clipboard?.writeText(sample);
+      showToast('📋 形式サンプルをコピーしました');
+    }
+
+    function importJsonCards() {
+      const raw = document.getElementById('jsonImportInput').value.trim();
+      if (!raw) {
+        showToast('⚠️ JSONデータを貼り付けてください');
+        return;
+      }
+      try {
+        const arr = JSON.parse(raw);
+        if (!Array.isArray(arr)) throw new Error('配列形式ではありません');
+        let addedCount = 0;
+        let updatedCount = 0;
+
+        arr.forEach(item => {
+          const no = Number(item.no ?? item.id);
+          const hi = item.hi ?? item.front;
+          const en = item.en ?? item.word;
+          if (!no || !hi || !en) return;
+
+          const normalized = {
+            no,
+            pos: item.pos || '単語',
+            hi,
+            en,
+            pron: item.pron || (item.pronunciation ? `[ ${item.pronunciation} ]` : ''),
+            links: Array.isArray(item.links) ? item.links : (item.links ? String(item.links).split('\n') : []),
+            ja: item.ja || (item.jp ? `(${item.jp})` : ''),
+            streak: typeof item.streak === 'number' ? item.streak : 0,
+            graduated: Boolean(item.graduated)
+          };
+
+          const existingIdx = cards.findIndex(c => c.no === no);
+          if (existingIdx >= 0) {
+            // Preserve existing streak/graduated unless explicitly provided
+            if (typeof item.streak !== 'number') normalized.streak = cards[existingIdx].streak || 0;
+            if (typeof item.graduated !== 'boolean') normalized.graduated = Boolean(cards[existingIdx].graduated);
+            cards[existingIdx] = normalized;
+            updatedCount++;
+          } else {
+            cards.push(normalized);
+            addedCount++;
+          }
+        });
+
+        cards.sort((a, b) => a.no - b.no);
+        saveCards();
+        updateHeaderStats();
+        document.getElementById('jsonImportInput').value = '';
+        showToast(`✅ 新規 ${addedCount}枚追加 / ${updatedCount}枚更新しました`);
+      } catch (e) {
+        showToast('❌ JSONの形式が正しくありません: ' + e.message);
+      }
+    }
+
+    function addManualCard() {
+      const no = Number(document.getElementById('manNo').value);
+      const pos = document.getElementById('manPos').value;
+      const hi = document.getElementById('manHi').value.trim();
+      const en = document.getElementById('manEn').value.trim();
+      const pron = document.getElementById('manPron').value.trim();
+      const linksRaw = document.getElementById('manLinks').value.trim();
+      const ja = document.getElementById('manJa').value.trim();
+
+      if (!no || !hi || !en) {
+        showToast('⚠️ No.・ヒンディー語・英単語は必須です');
+        return;
+      }
+
+      const newCard = {
+        no,
+        pos,
+        hi,
+        en,
+        pron: pron || '',
+        links: linksRaw ? linksRaw.split('\n').map(s => s.trim()).filter(Boolean) : [],
+        ja: ja || '',
+        streak: 0,
+        graduated: false
+      };
+
+      const idx = cards.findIndex(c => c.no === no);
+      if (idx >= 0) cards[idx] = newCard;
+      else cards.push(newCard);
+
+      cards.sort((a, b) => a.no - b.no);
+      saveCards();
+      updateHeaderStats();
+      ['manNo', 'manHi', 'manEn', 'manPron', 'manLinks', 'manJa'].forEach(id => document.getElementById(id).value = '');
+      showToast(`✅ No.${no}「${en}」を追加しました`);
+    }
+
+    function exportBackupJson() {
+      const blob = new Blob([JSON.stringify(cards, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'hindi_english_flashcards_backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('📤 バックアップJSONを書き出しました');
+    }
+
+    function restoreFromFile(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!Array.isArray(parsed) || parsed.length === 0) throw new Error('無効なデータです');
+          cards = parsed;
+          saveCards();
+          updateHeaderStats();
+          rebuildQueue(false);
+          showToast(`✅ ${cards.length}枚のデータを復元しました`);
+        } catch (e) {
+          showToast('❌ 復元に失敗しました: ' + e.message);
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function resetProgressOnly() {
+      if (!confirm('連続記録と卒業BOXをリセットして、全カードを現役0回に戻しますか？（単語データは消えません）')) return;
+      cards.forEach(c => {
+        c.streak = 0;
+        c.graduated = false;
+      });
+      saveCards();
+      updateHeaderStats();
+      rebuildQueue(false);
+      showToast('🔄 学習記録をリセットしました');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    document.addEventListener('keydown', e => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (document.getElementById('tab-study').classList.contains('hidden')) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        if (!isFlipped) flipCard();
+      } else if (isFlipped && (e.key === '1' || e.code === 'ArrowLeft')) {
+        markResult(false);
+      } else if (isFlipped && (e.key === '2' || e.code === 'ArrowRight')) {
+        markResult(true);
+      }
+    });
+
+    // Init
+    loadCards();
+    rebuildQueue(false);
+  </script>
+</body>
+</html>
